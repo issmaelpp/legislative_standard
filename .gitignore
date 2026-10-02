@@ -1,0 +1,32 @@
+# Monorepo root .gitignore
+
+# Node (front/)
+node_modules/
+dist/
+
+# Python (api/)
+__pycache__/
+*.py[cod]
+*.db
+.env
+.venv/
+
+# IDE
+.vscode/
+.idea/
+.kiro/
+*.swp
+*.swo
+docs/
+temp/
+architecture.html
+architecture.json
+cookies.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test caches
+.pytest_cache/
+.hypothesis/
