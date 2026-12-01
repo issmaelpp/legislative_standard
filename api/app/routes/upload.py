@@ -5,6 +5,7 @@ from fastapi.responses import JSONResponse
 
 from app.dependencies.auth import require_permission
 from app.models.user import Permission
+from app.data_paths import STATIC_DIR
 
 router = APIRouter(prefix="/upload", tags=["Upload"])
 
@@ -18,7 +19,7 @@ ALLOWED_MIME_TYPES = {
 }
 MAX_FILE_SIZE = 5 * 1024 * 1024
 
-UPLOAD_DIR = os.path.join("app", "static", "uploads")
+UPLOAD_DIR = str(STATIC_DIR / "uploads")
 
 
 def _ensure_upload_dir():

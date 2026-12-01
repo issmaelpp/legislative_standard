@@ -6,10 +6,23 @@ import uuid
 from app.db import get_session
 from app.models.event import Event, EventCreate, EventRead, EventPatch
 from app.models.organization import Organization
+from app.models.session_order_item import SessionOrderItem, SessionOrderItemRead
 from app.dependencies.auth import require_permission, get_current_user_optional
 from app.models.user import Permission, User
 
 router = APIRouter(prefix="/events", tags=["Events"])
+
+
+@router.get("/{event_id}/order-items", response_model=List[SessionOrderItemRead])
+def read_session_order_items(
+    event_id: str, session: Session = Depends(get_session),
+    current_user: User | None = Depends(get_current_user_optional),
+):
+    if session.get(Event, event_id) is None:
+        raise HTTPException(status_code=404, detail="Sesión no encontrada")
+    return session.exec(select(SessionOrderItem).where(
+        SessionOrderItem.event_id == event_id
+    ).order_by(SessionOrderItem.position)).all()
 
 
 @router.get("/", response_model=List[EventRead])

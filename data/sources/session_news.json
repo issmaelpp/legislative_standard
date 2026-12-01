@@ -1,0 +1,810 @@
+{
+  "checked_at": "2026-10-12",
+  "blog_url": "https://www.concejodeliberantelibres.gob.ar/blog.html",
+  "sessions": [
+    {
+      "publication_date": "2026-09-23",
+      "date": "2026-09-23",
+      "name": "XXIV° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "La reforma institucional avanzó a primera lectura y se aprobaron programas educativos y preventivos.",
+      "topics": [
+        "Primera lectura de la necesidad de reforma parcial de la Carta Orgánica.",
+        "Aceptación de donaciones para calles, espacios verdes y reserva fiscal.",
+        "Programas municipales de educación sexual integral y prevención de violencias.",
+        "Prevención educativa de adicciones, consumos problemáticos y ludopatía.",
+        "Reconocimiento de la Maratón Rosa y de un congreso de la familia.",
+        "Tratamiento de una solicitud escolar y derivación de otras iniciativas a comisión."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-09-23",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-09-23.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-09-02",
+      "date": "2026-09-02",
+      "name": "XXI° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se aprobaron propuestas de orientación educativa y reconocimientos culturales.",
+      "topics": [
+        "Interés municipal de un congreso iberoamericano de historia.",
+        "Aprobación de Expo Carreras.",
+        "Retorno de Bandera del Chamamé a comisión.",
+        "Ingreso de un protocolo de protección integral de la infancia.",
+        "Remisión al Ejecutivo de JIREH, sobre artesanías y reciclaje."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-09-02",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-09-02.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-08-26",
+      "date": "2026-08-26",
+      "name": "XX° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Ingresaron iniciativas de cuidado y convivencia y se atendieron pedidos comunitarios.",
+      "topics": [
+        "Presentación de Municipio que Cuida y de Comercio Amigable con las Mascotas.",
+        "Continuidad del análisis de Bandera del Chamamé, Primer Paso Universitario, Expo Carreras y JIREH.",
+        "Reconocimiento del concurso escolar de canto.",
+        "Pedido de información a la Provincia sobre programas habitacionales, con modificaciones.",
+        "Remisión al Ejecutivo de un pedido de alumbrado del Barrio Aeropuerto.",
+        "Derivación de una solicitud de asistencia sanitaria a comisión."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-08-26",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-08-26.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-08-19",
+      "date": "2026-08-19",
+      "name": "XIX° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se aprobaron iniciativas de salud mental, literatura y accesibilidad.",
+      "topics": [
+        "Aprobación de Lazos que Cuidan.",
+        "Reconocimiento del libro Semillas de Versos.",
+        "Interés municipal de una charla de salud mental del Club de Leones.",
+        "Demarcación de espacios para discapacidad y ascenso de estudiantes.",
+        "Archivo del proyecto de un centro preventivo por existir legislación.",
+        "Archivo por mayoría de un pedido de información sobre el carnaval."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-08-19",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-08-19.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-08-12",
+      "date": "2026-08-12",
+      "name": "XVIII° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "La financiación de vehículos y maquinaria recibió aprobación en segunda lectura.",
+      "topics": [
+        "Leasing con el Banco de Corrientes para camiones y maquinaria municipal.",
+        "Continuidad del análisis de Lazos que Cuidan y propuestas de prevención.",
+        "Ingreso de iniciativas educativas, alimentarias y de discapacidad.",
+        "Aprobación de la apertura de una calle en Chacra 95 para remisión al Ejecutivo.",
+        "Tratamiento de pedidos de colaboración y actividades deportivas."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-08-12",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-08-12.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-08-05",
+      "date": "2026-08-05",
+      "name": "XVII° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se trataron propuestas de salud mental, cultura y gestión de bienes.",
+      "topics": [
+        "Ingreso de iniciativas del Concejo de la Juventud sobre educación y prevención.",
+        "Reconocimiento de la prevención del suicidio y la salud mental comunitaria.",
+        "Interés municipal de la obra Payé de Gustavo Tschanz.",
+        "Aprobación en segunda lectura de la venta de bienes muebles del Municipio."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-08-05",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-08-05.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-07-29",
+      "date": "2026-07-29",
+      "name": "XVI° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se recibió el veto al banco de medicamentos y avanzó una propuesta de financiación de maquinaria.",
+      "topics": [
+        "Ingreso del veto del Ejecutivo a la ordenanza 1693/26.",
+        "Primera lectura del leasing para vehículos y equipos municipales.",
+        "Ingreso de proyectos sobre la bandera del chamamé y apertura de una calle.",
+        "Presentación de una iniciativa de modernización legislativa.",
+        "Autorización de estacionamiento a 45 grados en calle Uruguay.",
+        "Reconocimientos a actividades educativas y deportivas."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-07-29",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-07-29.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-07-08",
+      "date": "2026-07-08",
+      "name": "XV° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Ingresaron iniciativas sobre actividad comercial y se resolvieron asuntos culturales y de transporte.",
+      "topics": [
+        "Proyecto para regular los comercios con actividad durante las 24 horas.",
+        "Propuesta para denominar calles del Barrio Atlético Libreño.",
+        "Peticiones sobre refugio de animales y colaboración institucional.",
+        "Comunicación a autoridades provinciales por el transporte urbano.",
+        "Interés municipal del torneo de ajedrez de la Escuela Isondú.",
+        "Archivo de expedientes conforme a los despachos."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-07-08",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-07-08.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-07-01",
+      "date": "2026-07-01",
+      "name": "XIV° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se aprobaron propuestas sobre símbolos patrios, infancia y bienes municipales.",
+      "topics": [
+        "Autorización de un mástil para el izamiento permanente de la bandera.",
+        "Comunicación solicitando un hogar de tránsito para niños y adolescentes.",
+        "Aplicación de doble lectura a la venta de bienes municipales.",
+        "Planes de ahorro para camionetas, con modificaciones.",
+        "Reconocimientos al centenario de Barraca y a un torneo internacional de judo.",
+        "Ingreso de Lazos que Cuidan para su análisis en comisión."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-07-01",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-07-01.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-06-24",
+      "date": "2026-06-24",
+      "name": "XIII° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se aprobó una iniciativa solidaria de acceso a medicamentos y se trataron propuestas sociales y culturales.",
+      "topics": [
+        "Creación del Banco Solidario de Medicamentos.",
+        "Entrega del reconocimiento a una red de acompañamiento al embarazo vulnerable.",
+        "Interés municipal de un festival de empanadas.",
+        "Ingreso de propuestas sobre bienes municipales, bandera y hogar de tránsito.",
+        "Análisis de cambios al programa del Concejo de la Juventud.",
+        "Remisión de peticiones al Ejecutivo y archivo de actuaciones."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-06-24",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-06-24.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-06-17",
+      "date": "2026-06-17",
+      "name": "XII° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se incorporaron proyectos para la bandera nacional y la protección de niños y adolescentes.",
+      "topics": [
+        "Ingreso de la instalación de un mástil en la rotonda de Belgrano, Freyche y Di Tomaso.",
+        "Derivación a comisión del pedido de un hogar de tránsito para la infancia.",
+        "Tratamiento de modificaciones sobre retención de vehículos y escapes.",
+        "Reconocimiento de la muestra El Museo del Guara, con cambios.",
+        "Continuidad de la segunda lectura de planes de ahorro para camionetas.",
+        "Remisión al Ejecutivo de un pedido de terreno para un comedor."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-06-17",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-06-17.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-06-10",
+      "date": "2026-06-10",
+      "name": "XI° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "La sesión abordó protección de la infancia, uso del espacio público y expedientes comunitarios.",
+      "topics": [
+        "Incorporación al orden del día de la denominación de una plaza en homenaje a Cirilo Benítez.",
+        "Solicitud a la Provincia de una oficina local de la DIPNA.",
+        "Aplicación de las normas existentes a pedidos de vehículos gastronómicos.",
+        "Archivo de actuaciones sobre alumbrado en La Carbonilla.",
+        "Retiro de expedientes de leasing enviados por el Ejecutivo.",
+        "Tratamiento de pedidos de instituciones y vecinos."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-06-10",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-06-10.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-06-03",
+      "date": "2026-06-03",
+      "name": "X° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se aprobaron iniciativas vinculadas con servicios públicos y prevención de la violencia.",
+      "topics": [
+        "Acciones en defensa del Servicio Meteorológico Nacional.",
+        "Conmemoración del movimiento Ni Una Menos y medidas de concientización.",
+        "Recepción de solicitudes educativas, deportivas y sociales.",
+        "Continuidad del trabajo de comisiones sobre los asuntos ingresados."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-06-03",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-06-03.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-05-27",
+      "date": "2026-05-27",
+      "name": "IX° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se resolvieron despachos sobre movilidad, accesibilidad y propuestas comunitarias.",
+      "topics": [
+        "Aprobación de la regulación de vehículos de movilidad personal.",
+        "Autorización de una rampa de accesibilidad para la Iglesia Asamblea de Dios.",
+        "Invitación a representantes de la empresa de transporte urbano.",
+        "Tratamiento de iniciativas culturales y comunitarias.",
+        "Remisión de actuaciones al Ejecutivo y archivo de expedientes según dictámenes."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-05-27",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-05-27.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-05-20",
+      "date": "2026-05-20",
+      "name": "VIII° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Ingresaron propuestas de reforma institucional y se abordaron cuestiones del transporte estudiantil.",
+      "topics": [
+        "Presentación de la necesidad de reforma parcial de la Carta Orgánica.",
+        "Tratamiento del boleto estudiantil gratuito.",
+        "Análisis de despachos y solicitudes de colaboración.",
+        "Derivación de iniciativas a las comisiones correspondientes."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-05-20",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-05-20.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-05-13",
+      "date": "2026-05-13",
+      "name": "VII° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se estudiaron asuntos municipales y pedidos de instituciones y vecinos.",
+      "topics": [
+        "Expedientes sobre vehículos del Municipio y gestión patrimonial.",
+        "Peticiones de asistencia y colaboración comunitaria.",
+        "Reconocimientos a actividades institucionales.",
+        "Continuidad del análisis de despachos en las comisiones."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-05-13",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-05-13.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-05-06",
+      "date": "2026-05-06",
+      "name": "VI° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se aprobaron iniciativas sobre ambiente, cementerio y circulación urbana.",
+      "topics": [
+        "Autorización para construir 200 nichos destinados al personal municipal.",
+        "Creación del programa de gestión de colillas.",
+        "Adecuación de un reductor de velocidad en chacra Madariaga y un pedido de estacionamiento exclusivo.",
+        "Ingreso de proyectos sobre mascotas y bienes municipales.",
+        "Anuncio de una audiencia pública sobre la tarifa del transporte para el 28 de mayo."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-05-06",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-05-06.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-04-29",
+      "date": "2026-04-29",
+      "name": "V° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se trataron medidas de protección social y reconocimientos a iniciativas locales.",
+      "topics": [
+        "Adhesión municipal a la Ley provincial 6243 de protección de personas mayores.",
+        "Denominación de un sector como Capilla Sagrado Corazón de Jesús.",
+        "Reconocimiento de un proyecto sobre sufrimiento existencial y de un seminario jurídico.",
+        "Acompañamiento a actividades deportivas infantiles.",
+        "Ingreso de pedidos de iluminación y proyectos comunitarios."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-04-29",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-04-29.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-04-22",
+      "date": "2026-04-22",
+      "name": "IV° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "La sesión abordó el acceso a medicamentos y diversas mejoras urbanas.",
+      "topics": [
+        "Aprobación de la emergencia sanitaria local.",
+        "Pedido de información sobre trabajadores municipales.",
+        "Comunicación de preocupación por posibles medidas contra LT12.",
+        "Tratamiento de reductores de velocidad, obras y solicitudes comerciales.",
+        "Medidas de higiene e inspección sanitaria.",
+        "Convenio con la Escuela Técnica para mejorar el alumbrado."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-04-22",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-04-22.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-04-15",
+      "date": "2026-04-15",
+      "name": "III° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se continuó el análisis de expedientes comunitarios y se recibieron nuevas propuestas.",
+      "topics": [
+        "Aprobación del acta anterior.",
+        "Despachos sobre obras, servicios y seguridad vial que continúan en tratamiento.",
+        "Acompañamiento a actividades culturales y deportivas.",
+        "Ingreso del programa de recolección de colillas y propuestas de reconocimiento profesional.",
+        "Derivación de pedidos sobre tierras y denominaciones urbanas."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-04-15",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-04-15.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-04-08",
+      "date": "2026-04-08",
+      "name": "II° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "El cuerpo organizó las comisiones y dio entrada a iniciativas vecinales, educativas y de servicios públicos.",
+      "topics": [
+        "Aprobación unánime de las actas 1480 y 1481.",
+        "Fijación de las sesiones ordinarias para los miércoles a las 10:30.",
+        "Integración de las comisiones de Legislación y de Cultura.",
+        "Ingreso de propuestas sobre LT12, transporte estudiantil, nichos y cooperación para alumbrado.",
+        "Derivación de peticiones sobre infraestructura, instituciones, seguridad vial y asistencia a las comisiones."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-04-08",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-04-08.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2026-04-01",
+      "date": "2026-04-01",
+      "name": "Apertura de Sesiones Ordinarias 2026",
+      "classification": "ordinary_session",
+      "summary": "Se inauguró el período legislativo con intervenciones de Oscar Jorge Vischi y Agustín Guillermo Faraldo.",
+      "topics": [
+        "Apertura protocolar en el recinto Presidente Arturo Frondizi, después de las 10:30.",
+        "Presidencia presentó sus criterios de trabajo institucional.",
+        "El intendente expuso la situación municipal y las prioridades de gestión.",
+        "Se invitó a la comunidad a presentar propuestas y asistir a las sesiones."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-04-01",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-04-01.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2025-12-23",
+      "date": "2025-12-23",
+      "name": "IV° Sesión Extraordinaria",
+      "classification": "extraordinary_session",
+      "summary": "La sesión extraordinaria aprobó instrumentos económicos para el ejercicio municipal de 2026.",
+      "topics": [
+        "Aprobación del acta 1479 de la extraordinaria anterior.",
+        "Presupuesto de recursos y gastos para 2026: proyecto 011/25 del Ejecutivo.",
+        "Actualización tarifaria mediante el proyecto 012/25.",
+        "Comunicación al Ejecutivo para exigir el cumplimiento de la prohibición de pirotecnia."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2025-12-23",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2025-12-23.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2025-12-15",
+      "date": "2025-12-15",
+      "name": "III° Sesión Extraordinaria",
+      "classification": "extraordinary_session",
+      "summary": "Se aprobaron actas institucionales y una solicitud de licencia de la viceintendenta.",
+      "topics": [
+        "Actas 1476, 1477 y 1478: sesión sin quórum, asunción de autoridades y acuerdo de funcionarios.",
+        "Acta 44 de la sesión preparatoria que estableció la mesa directiva del período 2025–2026.",
+        "Autorización solicitada por Ana Faustina Miño para ausentarse por más de cinco días."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2025-12-15",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2025-12-15.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2025-10-29",
+      "date": "2025-10-29",
+      "name": "XXVII° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Bajo la presidencia de Karina Roldán se aprobaron los asuntos del orden del día y se recibieron representantes comunitarios.",
+      "topics": [
+        "Denominación de una calle en homenaje a Ángela Paula Chamorro.",
+        "Solicitud de designación del fiscal rural ambiental.",
+        "Comisión para evaluar a los ediles electos del período 2025–2029.",
+        "Autorizaciones comerciales y colaboraciones institucionales.",
+        "Homenaje a Domingo Felipe Cabred.",
+        "Segunda lectura de la afectación de una superficie para una bomba de agua.",
+        "Pedidos de estacionamiento y participación de vecinos e instituciones."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2025-10-29",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2025-10-29.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2025-10-22",
+      "date": "2025-10-22",
+      "name": "XXVI° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "La jornada abordó producción local, participación social y nuevas propuestas normativas.",
+      "topics": [
+        "Aprobación del acta 1473.",
+        "Solicitudes de colaboración escolar y autorización de un deck comercial.",
+        "Pedidos relacionados con un encuentro de mujeres y disidencias.",
+        "Ingreso de proyectos de denominación de una calle, fiscal ambiental y elegibilidad de ediles.",
+        "Creación de Góndola Hecho en Libres.",
+        "Autorización de un vehículo gastronómico en Newbery y Freyche."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2025-10-22",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2025-10-22.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2025-10-08",
+      "date": "2025-10-08",
+      "name": "XXIV° Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se analizaron propuestas de infraestructura, producción local y apoyo a instituciones.",
+      "topics": [
+        "Ingreso del proyecto 006/25 para una bomba de repotenciación de agua.",
+        "Continuidad de expedientes sobre estacionamiento, cartelería y animales.",
+        "Acompañamiento a una campaña de búsqueda y a un viaje escolar.",
+        "Derivación a comisión del programa Góndola Hecho en Libres.",
+        "Aprobación de una calle de conexión próxima al Barrio 132 Viviendas."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2025-10-08",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2025-10-08.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2025-09-24",
+      "date": "2025-09-24",
+      "name": "XXII Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "El cuerpo recibió iniciativas urbanas, culturales y sociales y expresó rechazo a la violencia.",
+      "topics": [
+        "Aprobación del acta 1469.",
+        "Continuidad del análisis de una calle en homenaje a Julián Zini y del hermanamiento con Rivera.",
+        "Pedido para publicar un libro bilingüe y reconocimiento a una ganadora de un concurso artístico.",
+        "Peticiones de indumentaria deportiva y estacionamiento accesible.",
+        "Ingreso de una propuesta de restricción de cartelería en postes.",
+        "Pronunciamiento institucional contra la violencia y los femicidios."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2025-09-24",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2025-09-24.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2025-09-17",
+      "date": "2025-09-17",
+      "name": "XXI Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se atendieron propuestas de salud mental, educación y protección animal.",
+      "topics": [
+        "Aprobación del acta 1468.",
+        "Reconocimiento y colaboración para una actividad de prevención del suicidio.",
+        "Ingreso de una solicitud de campañas de castración.",
+        "Colaboración para una competencia de conocimientos escolares.",
+        "Derivación a comisión del reconocimiento a una ganadora del concurso Cartel de la Paz.",
+        "Pedidos de información y planteos de los concejales."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2025-09-17",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2025-09-17.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2025-08-27",
+      "date": "2025-08-27",
+      "name": "XIX Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "La sesión trató auditoría municipal, ordenamiento vial y propuestas comunitarias; la noticia informa cuatro ausencias.",
+      "topics": [
+        "Aprobación del acta 1466 y comunicación sobre el padrón electoral extranjero.",
+        "Derivación del hermanamiento con Rivera y de un pedido editorial.",
+        "Apoyo a una competencia ciclística.",
+        "Designación de auditor externo titular y suplente.",
+        "Obras de adoquinado y circulación en Pasaje Libreño.",
+        "Prohibición de estacionamiento de motorhomes en el centro.",
+        "Asistencia vecinal y reconocimiento a un torneo de judo."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2025-08-27",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2025-08-27.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2025-08-20",
+      "date": "2025-08-20",
+      "name": "XVIII Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se aprobaron medidas sobre licencias de conducir y reconocimientos institucionales.",
+      "topics": [
+        "Anuncio de audiencia pública sobre transporte para el 29 de agosto.",
+        "Continuidad del análisis de auditoría, obras y motorhomes.",
+        "Interés municipal de un torneo de patín y un encuentro coral.",
+        "Colaboración para olimpíadas de cooperativismo.",
+        "Ingreso de una propuesta de calle en homenaje a Julián Zini.",
+        "Convenio de impresión de licencias y modificación tarifaria sobre el carnet de conductor."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2025-08-20",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2025-08-20.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2025-08-13",
+      "date": "2025-08-13",
+      "name": "XVII Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se aprobaron asuntos viales y comerciales bajo la presidencia de Karina Roldán; se informó una ausencia.",
+      "topics": [
+        "Aprobación del acta anterior.",
+        "Ingreso de un pedido del Barrio 508 Viviendas y del Coro Fénix.",
+        "Comunicación para señalizar el sentido de calle Coronel Reguera.",
+        "Reductor de velocidad en el acceso al Colegio San José.",
+        "Pedido de cumplimiento de la distancia mínima entre farmacias."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2025-08-13",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2025-08-13.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2025-08-06",
+      "date": "2025-08-06",
+      "name": "XVI Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "La noticia informa participación completa del cuerpo y un pedido de aviso a Secretaría ante retiros durante el debate.",
+      "topics": [
+        "Informes del Ejecutivo sobre Defensa Civil, Acción Social y alumbrado.",
+        "Ingreso de proyectos sobre licencias, tarifa del carnet y auditoría externa.",
+        "Continuidad de pedidos de señalización y reductores de velocidad.",
+        "Análisis de la normativa de ubicación de farmacias.",
+        "Pedido de una calle junto al Barrio 132 Viviendas.",
+        "Ingreso de restricciones de estacionamiento para motorhomes."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2025-08-06",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2025-08-06.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2025-06-25",
+      "date": "2025-06-25",
+      "name": "XIII° Sesión Ordinaria – 25 de junio de 2025",
+      "classification": "ordinary_session",
+      "summary": "Se resolvieron iniciativas urbanas, sanitarias y de información municipal; la noticia registra tres ausencias.",
+      "topics": [
+        "Aprobación del acta 1460.",
+        "Ingreso de una propuesta de adhesión al DNU 70/2023 y actuaciones de auditoría.",
+        "Izamiento permanente de la bandera y reparación de calles del Palmar.",
+        "Adhesión a la ley provincial sobre enfermedades poco frecuentes.",
+        "Solicitudes de balances del carnaval, información tributaria y uniformes.",
+        "Regulación del estacionamiento de bicicletas y vehículos de dos ruedas."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2025-06-25",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2025-06-25.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2025-06-04",
+      "date": "2025-06-04",
+      "name": "X Sesión Ordinaria del Concejo Deliberante",
+      "classification": "ordinary_session",
+      "summary": "Se recibieron comunicaciones y propuestas educativas, sanitarias y de transparencia; la noticia informa cuatro ausencias.",
+      "topics": [
+        "Información sobre una búsqueda y convocatoria electoral para el 31 de agosto.",
+        "Ingreso de propuestas sobre enfermedades poco frecuentes y estacionamiento.",
+        "Pedidos de información del carnaval, tasa turística y uniformes municipales.",
+        "Apertura del registro electoral para extranjeros no naturalizados.",
+        "Reconocimiento a un encuentro de mujeres y colaboración deportiva escolar.",
+        "Participación de estudiantes de la Escuela Normal."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2025-06-04",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2025-06-04.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2025-05-28",
+      "date": "2025-05-28",
+      "name": "IX Sesión Ordinaria del Concejo Deliberante",
+      "classification": "ordinary_session",
+      "summary": "La jornada incluyó una visita universitaria y asuntos de interés cultural, urbano y comunitario.",
+      "topics": [
+        "Aprobación del acta 1456.",
+        "Comunicación del consulado brasileño sobre una búsqueda.",
+        "Ingreso de la desafectación de una superficie con finalidad religiosa.",
+        "Reconocimiento de una propuesta sobre Misael Pereyra y de actividades de San Cayetano.",
+        "Mejoras en una plaza y señalización barrial.",
+        "Pedidos sanitarios y deportivos y propuesta de circulación en Coronel Reguera."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2025-05-28",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2025-05-28.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2025-05-21",
+      "date": "2025-05-21",
+      "name": "VIII Sesión Ordinaria del Concejo Deliberante",
+      "classification": "ordinary_session",
+      "summary": "La búsqueda de un vecino desaparecido ocupó un lugar central junto con pedidos de colaboración comunitaria.",
+      "topics": [
+        "Aprobación del acta 1455.",
+        "Acompañamiento a una vigilia y pedido provincial de apoyo a la búsqueda.",
+        "Colaboraciones culturales, institucionales y de asistencia social.",
+        "Derivación de solicitudes sobre bicicletas, bomberos, deporte y estacionamiento.",
+        "Ingreso de la instalación de mástiles y banderas en espacios públicos.",
+        "Continuidad del análisis de obras y reconocimientos culturales."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2025-05-21",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2025-05-21.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2024-12-20",
+      "date": "2024-12-20",
+      "name": "Sesión extraordinaria",
+      "classification": "extraordinary_session",
+      "summary": "La sesión extraordinaria contó con 12 ediles y trató normas tributarias y de administración municipal.",
+      "topics": [
+        "Aprobación del acta 1446 y del acta 43 de la preparatoria del 10 de diciembre.",
+        "Proyectos 006/24, 007/24 y 008/24: tarifa 2025, beneficios al contribuyente y domicilio electrónico.",
+        "Modificación de la tasa turística de la ordenanza 126/84."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2024-12-20",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2024-12-20.json",
+      "youth": false,
+      "members_present_at_opening": 12
+    },
+    {
+      "publication_date": "2024-12-12",
+      "date": "2024-12-10",
+      "name": "Sesión Preparatoria 2024 — renovación de autoridades",
+      "classification": "preparatory_session",
+      "summary": "La sesión preparatoria renovó la mesa directiva con participación de los 13 ediles.",
+      "topics": [
+        "Elección de Karina Roldán como presidenta.",
+        "Adriana Fernández y César Barés fueron elegidos para las vicepresidencias.",
+        "Juramento de las autoridades para el período legislativo 2025.",
+        "La noticia posterior del 20 de diciembre identifica la preparatoria como celebrada el 10 de diciembre."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2024-12-12",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2024-12-12.json",
+      "youth": false,
+      "additional_sources": [
+        "https://www.concejodeliberantelibres.gob.ar/blog/data/2024-12-20.json"
+      ],
+      "members_present_at_opening": 13,
+      "date_note": "La fecha de la sesión difiere de la publicación; se utiliza la indicada o corroborada por las noticias citadas."
+    },
+    {
+      "publication_date": "2024-10-29",
+      "date": "2024-10-29",
+      "name": "Sesión Extraordinaria",
+      "classification": "extraordinary_session",
+      "summary": "Durante la feria del libro se celebró una sesión extraordinaria presidida por Juan Legarreta.",
+      "topics": [
+        "Emergencia vial de la Ruta Nacional 117 y convalidación de la resolución 212/24.",
+        "Normativa para la feria del libro y la cultura.",
+        "Reconocimientos a la educación técnica, una obra teatral y agrupaciones culturales.",
+        "Participación del área municipal de Cultura.",
+        "La publicación informa cinco ausencias; no se reconstruye una nómina de asistencia en la app."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2024-10-29",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2024-10-29.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2024-06-24",
+      "date": "2024-06-24",
+      "name": "Primera sesión del Concejo de la Juventud",
+      "classification": "special_session",
+      "summary": "La primera reunión del Concejo de la Juventud eligió autoridades y recibió propuestas de estudiantes.",
+      "topics": [
+        "Sol Molina fue elegida presidenta; Brenda Coutinho y Juan González, vicepresidentes.",
+        "Propuestas para acreditar regularidad escolar.",
+        "Mejoras de iluminación y calles.",
+        "Participación estudiantil para canalizar inquietudes de sus comunidades educativas."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2024-06-24",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2024-06-24.json",
+      "youth": true
+    },
+    {
+      "publication_date": "2024-06-05",
+      "date": "2024-06-05",
+      "name": "X Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "La sesión abordó prevención de apuestas en línea y mejoras urbanas, con participación del Concejo Joven.",
+      "topics": [
+        "Aprobación de una campaña preventiva sobre apuestas dirigida a adolescentes.",
+        "Asignación de recursos para su difusión.",
+        "Reparaciones de calles en Ombucito y otros sectores.",
+        "Pedido de información sobre la Ruta Nacional 117.",
+        "Comunicaciones sobre Desarrollo Social y maquinaria municipal.",
+        "Intercambio con estudiantes sobre la actividad legislativa."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2024-06-05",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2024-06-05.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2024-05-29",
+      "date": "2024-05-29",
+      "name": "IX Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "Se aprobaron medidas de movilidad, ambiente y deporte y se recibieron estudiantes de la Escuela Normal.",
+      "topics": [
+        "Estacionamiento rotativo reservado para clientes de farmacias.",
+        "Restricción del tulipanero africano por su toxicidad.",
+        "Reconocimiento del Newcom y acompañamiento a una actividad de ciclismo.",
+        "Conformación del Concejo de la Juventud.",
+        "Derivación de pedidos sobre transporte, garitas, iluminación, calles y basurales.",
+        "Solicitud de información sobre presencia policial en un acceso a la ciudad."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2024-05-29",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2024-05-29.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2024-05-22",
+      "date": "2024-05-22",
+      "name": "VIII Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "La sesión recibió una propuesta de prevención de apuestas digitales y resolvió pedidos urbanos.",
+      "topics": [
+        "Derivación a comisión de la campaña preventiva sobre juego en internet.",
+        "Continuidad de proyectos de estacionamiento en farmacias, tulipanero africano y Newcom.",
+        "Mejoras en Belgrano y Plácido Martínez.",
+        "Revisión del cumplimiento de la normativa de ruidos.",
+        "Reparación y mantenimiento de la calle Arnaldo Máximo Rojas."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2024-05-22",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2024-05-22.json",
+      "youth": false
+    },
+    {
+      "publication_date": "2024-04-23",
+      "date": "2024-04-22",
+      "name": "Sesión Ordinaria",
+      "classification": "ordinary_session",
+      "summary": "La cuarta sesión ordinaria abordó obras, igualdad y educación; la publicación indica que se celebró el día anterior.",
+      "topics": [
+        "Participación de 13 ediles bajo la presidencia de Juan Legarreta.",
+        "Planteo de participación femenina en la Corte Suprema.",
+        "Reductores de velocidad en avenida 2 de Abril.",
+        "Exención de una tasa para moradores de Coviyal y una rampa en Madariaga y Yatay.",
+        "Información sobre alimentos escolares y participación en el Concejo de la Juventud.",
+        "Pronunciamiento de defensa de la universidad pública."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2024-04-23",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2024-04-23.json",
+      "youth": false,
+      "members_present_at_opening": 13,
+      "date_note": "La fecha de la sesión difiere de la publicación; se utiliza la indicada o corroborada por las noticias citadas."
+    },
+    {
+      "publication_date": "2024-04-03",
+      "date": "2024-04-03",
+      "name": "Apertura de Sesiones 2024",
+      "classification": "ordinary_session",
+      "summary": "Martín Ascúa inauguró el período ordinario en un acto recibido por Juan Legarreta.",
+      "topics": [
+        "Balance de la gestión y de obras municipales.",
+        "Anuncio de continuidad del transporte estudiantil gratuito con financiación municipal.",
+        "Referencia a actividades recreativas y espacios deportivos.",
+        "Exposición sobre el contexto económico y las prioridades locales.",
+        "Invitación a asistir a las sesiones de los martes a las 10:30."
+      ],
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2024-04-03",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2024-04-03.json",
+      "youth": false
+    }
+  ]
+}

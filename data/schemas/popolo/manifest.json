@@ -1,0 +1,71 @@
+{
+  "upstream": "https://github.com/popolo-project/popolo-spec",
+  "revision": "f4b5fb78c035e0eddb11c868e1cfe5945ae09caf",
+  "retrieved_on": "2026-10-30",
+  "schemas": {
+    "area.json": {
+      "url": "https://www.popoloproject.com/schemas/area.json",
+      "sha256": "10ab6a3e55086a96446fae7c0065f2e02649d3850153e53e2df46bbb871d35ed"
+    },
+    "contact_detail.json": {
+      "url": "https://www.popoloproject.com/schemas/contact_detail.json",
+      "sha256": "b90e9d7d25ccf7ef1422e91ea29302d1033f362779a52554005390f9cc0fd2a0"
+    },
+    "count.json": {
+      "url": "https://www.popoloproject.com/schemas/count.json",
+      "sha256": "a0ebadc3de455583f1e98afb4619431819235f328d4f9814cfd6481c4901a31e"
+    },
+    "event.json": {
+      "url": "https://www.popoloproject.com/schemas/event.json",
+      "sha256": "1c514ed458ac250c1e4ccd8b1573bb044c9e2c4a6c2b1cbfc410253d719668f5"
+    },
+    "group_result.json": {
+      "url": "https://www.popoloproject.com/schemas/group_result.json",
+      "sha256": "8f11ccf32b4d85f0a1a763c4f41ea7a5d80a33fdbed3938e30cd8db51c9549a2"
+    },
+    "identifier.json": {
+      "url": "https://www.popoloproject.com/schemas/identifier.json",
+      "sha256": "9e2b7e29a4cffa14e9f71312d68e3f79df8fdc88fcb171130a742a209d380f5d"
+    },
+    "link.json": {
+      "url": "https://www.popoloproject.com/schemas/link.json",
+      "sha256": "ec84a44337ee7fe9d2aed0b58cd6c3626f43101a46b953fbfec9d571d06034b5"
+    },
+    "membership.json": {
+      "url": "https://www.popoloproject.com/schemas/membership.json",
+      "sha256": "18eec0a97708fe237a05363a049095a74c9b5571b2049a24dc6b50c1b7089813"
+    },
+    "motion.json": {
+      "url": "https://www.popoloproject.com/schemas/motion.json",
+      "sha256": "75fbb0632d79193d67df9ab35481a639a2c387c2f5ef1cf9ffc7ea705b6ab574"
+    },
+    "organization.json": {
+      "url": "https://www.popoloproject.com/schemas/organization.json",
+      "sha256": "aaa06bf78341b637493c297655572d9152f577ff3362f7a492921bada11e6638"
+    },
+    "other_name.json": {
+      "url": "https://www.popoloproject.com/schemas/other_name.json",
+      "sha256": "b44172dc2b1f2ae6bcbaf2c220bb19c77a1b47626abe98ac0ca1ac174dddb37f"
+    },
+    "person.json": {
+      "url": "https://www.popoloproject.com/schemas/person.json",
+      "sha256": "be6b4fdaf10c8a549e85e9bb9b180ee2c511ac2f8817564fa355e47891c55c46"
+    },
+    "post.json": {
+      "url": "https://www.popoloproject.com/schemas/post.json",
+      "sha256": "1ac5b32362e20581bb094e4a1907139710a1c61bd2ed756117891b10382df676"
+    },
+    "speech.json": {
+      "url": "https://www.popoloproject.com/schemas/speech.json",
+      "sha256": "6997b5a9daddbeca689edc820f40b300c421afc5e039a8ad2610fdf1dfc03d7f"
+    },
+    "vote.json": {
+      "url": "https://www.popoloproject.com/schemas/vote.json",
+      "sha256": "aeff848355a588569cd8700c7a1e03b52488acc8a02c2df5e1700c1a76a1fb75"
+    },
+    "vote_event.json": {
+      "url": "https://www.popoloproject.com/schemas/vote_event.json",
+      "sha256": "8a1ec2fdd166ddb6c2dac966d0995118258682286cffe2791ca65dcc6d854886"
+    }
+  }
+}

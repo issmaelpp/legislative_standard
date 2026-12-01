@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-10-30T12:18:32.307038+00:00",
+  "scope": "Resultados de /api/v1/feeds/popolo/{entity}; API operativa y CSV son formatos locales distintos.",
+  "upstream_revision": "f4b5fb78c035e0eddb11c868e1cfe5945ae09caf",
+  "entities": {
+    "people": 13,
+    "organizations": 17,
+    "areas": 1,
+    "posts": 13,
+    "memberships": 48,
+    "motions": 22,
+    "events": 53,
+    "vote-events": 0,
+    "votes": 0,
+    "counts": 0,
+    "speeches": 0
+  },
+  "extensions": {
+    "order_items": 740,
+    "order_kinds": {
+      "session_order": 504,
+      "agenda": 170,
+      "unclassified": 66
+    }
+  },
+  "errors": [],
+  "valid": true
+}

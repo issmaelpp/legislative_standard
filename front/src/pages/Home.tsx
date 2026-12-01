@@ -39,17 +39,23 @@ export default function HomePage() {
       return 0
     }
     async function fetchStats() {
-      const [peopleR, eventsR, motionsR] = await Promise.allSettled([
+      const [peopleR, eventsR, motionsR, membershipsR, organizationsR] = await Promise.allSettled([
         api.get('/people/', { params: { limit: 100 } }),
         api.get('/events/', { params: { limit: 100, classification: 'ordinary_session' } }),
         api.get('/motions/', { params: { limit: 100, result: 'pass' } }),
+        api.get('/memberships/', { params: { limit: 100 } }),
+        api.get('/organizations/', { params: { limit: 100, classification: 'legislature' } }),
       ])
       let concejales = 0
       let sesiones = 0
       let ordenanzas = 0
       if (peopleR.status === 'fulfilled') {
         const data = Array.isArray(peopleR.value.data) ? peopleR.value.data : (peopleR.value.data.items || [])
-        concejales = data.filter((p: { honorific_prefix?: string }) => p.honorific_prefix === 'Concejal').length
+        if (membershipsR.status === 'fulfilled' && organizationsR.status === 'fulfilled') {
+          const councils = new Set(organizationsR.value.data.map((org: { id: string }) => org.id))
+          const members = new Set(membershipsR.value.data.filter((member: { organization_id: string }) => councils.has(member.organization_id)).map((member: { person_id: string }) => member.person_id))
+          concejales = data.filter((person: { id: string }) => members.has(person.id)).length
+        }
       }
       if (eventsR.status === 'fulfilled') {
         const data = Array.isArray(eventsR.value.data) ? eventsR.value.data : (eventsR.value.data.items || [])

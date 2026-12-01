@@ -12,6 +12,7 @@ from app.models.speech import Speech, SpeechCreate, SpeechRead
 from app.models.legislative_stage import LegislativeStage, LegislativeStageCreate, LegislativeStageRead
 from app.models.committee_report import CommitteeReport, CommitteeReportCreate, CommitteeReportRead
 from app.models.agenda_item import AgendaItem, AgendaItemCreate, AgendaItemRead
+from app.models.session_order_item import SessionOrderItem, SessionOrderItemRead
 from app.models.attendance import AttendanceRecord, AttendanceRecordCreate, AttendanceRecordRead
 from app.models.minutes import Minutes, MinutesCreate, MinutesRead, MinutesPatch
 from app.models.citizen_note import CitizenNote, CitizenNoteCreate, CitizenNoteRead, CitizenNotePatch, CitizenNoteTrackingRead

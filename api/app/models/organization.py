@@ -29,7 +29,7 @@ class OrganizationBase(SQLModel):
     @field_validator("founding_date", "dissolution_date")
     @classmethod
     def _check_date(cls, v: str | None) -> str | None:
-        return validate_optional_date(v)
+        return validate_optional_date(v, allow_time=False)
 
 class Organization(OrganizationBase, TimestampsMixin, table=True):
     id: Optional[str] = Field(default=None, primary_key=True)

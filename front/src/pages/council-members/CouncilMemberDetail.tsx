@@ -4,6 +4,7 @@ import api from '@/lib/api'
 import { formatDate } from '@/lib/utils'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import ResolvedName from '@/components/shared/ResolvedName'
+import PersonPhoto from '@/components/shared/PersonPhoto'
 import {
   ROLE_OPTIONS,
   MOTION_WORKFLOW_STATUS_OPTIONS,
@@ -11,17 +12,11 @@ import {
   ATTENDANCE_STATUS_OPTIONS,
   enumLabel,
 } from '@/lib/options'
-import type { Person, Membership, Motion, Speech } from '@/types'
+import type { Person, Membership, Motion, Speech, Organization } from '@/types'
+import { politicalType } from '@/lib/councilAffiliations'
+import { councilTerm } from '@/lib/councilTerms'
 import type { AttendanceRecord } from '@/types/models'
 import { useSlug } from '@/hooks/useSlug'
-
-function getInitials(name: string): string {
-  const parts = name.trim().split(/\s+/)
-  if (parts.length >= 2) {
-    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
-  }
-  return name.substring(0, 2).toUpperCase()
-}
 
 export default function CouncilMemberDetail() {
   const { id } = useParams<{ id: string }>()
@@ -30,6 +25,7 @@ export default function CouncilMemberDetail() {
   const [motions, setMotions] = useState<Motion[]>([])
   const [attendance, setAttendance] = useState<AttendanceRecord[]>([])
   const [speeches, setSpeeches] = useState<Speech[]>([])
+  const [organizations, setOrganizations] = useState<Organization[]>([])
 
   useEffect(() => {
     if (!person?.id) return
@@ -38,12 +34,14 @@ export default function CouncilMemberDetail() {
       api.get<{ items?: Motion[] } | Motion[]>('/motions/', { params: { creator_id: person.id } }),
       api.get<{ items?: AttendanceRecord[] } | AttendanceRecord[]>('/attendance/', { params: { person_id: person.id, limit: 50 } }),
       api.get<{ items?: Speech[] } | Speech[]>('/speeches/', { params: { speaker_id: person.id, limit: 5 } }),
+      api.get<Organization[]>('/organizations/', { params: { limit: 100 } }),
     ])
-      .then(([memRes, motionsRes, attRes, speechesRes]) => {
+      .then(([memRes, motionsRes, attRes, speechesRes, orgRes]) => {
         setMemberships(Array.isArray(memRes.data) ? memRes.data : (memRes.data.items || []))
         setMotions(Array.isArray(motionsRes.data) ? motionsRes.data : (motionsRes.data.items || []))
         setAttendance(Array.isArray(attRes.data) ? attRes.data : (attRes.data.items || []))
         setSpeeches(Array.isArray(speechesRes.data) ? speechesRes.data : (speechesRes.data.items || []))
+        setOrganizations(orgRes.data)
       })
       .catch(() => {})
   }, [person?.id])
@@ -61,14 +59,11 @@ export default function CouncilMemberDetail() {
     )
   }
 
-  const concejoMembership = memberships.find((m) => m.organization_id === 'org-concejo')
-  const partyMemberships = memberships.filter((m) => {
-    const orgId = m.organization_id
-    return orgId !== 'org-concejo' && !orgId.includes('bloc') && !orgId.includes('alianza')
-  })
-  const allianceMembership = memberships.find((m) => m.organization_id.includes('alianza'))
-  const blocMembership = memberships.find((m) => m.organization_id.includes('bloc'))
-  const committeeMemberships = memberships.filter((m) => m.organization_id.includes('comision'))
+  const organizationMap = new Map(organizations.map((organization) => [organization.id, organization]))
+  const concejoMembership = memberships.find((member) => organizationMap.get(member.organization_id)?.classification === 'legislature')
+  const term = councilTerm(concejoMembership)
+  const politicalMemberships = memberships.filter((member) => politicalType(organizationMap.get(member.organization_id)) !== null)
+  const committeeMemberships = memberships.filter((member) => organizationMap.get(member.organization_id)?.classification === 'committee')
 
   const presencePercent = attendance.length > 0
     ? Math.round((attendance.filter((a) => a.status === 'present').length / attendance.length) * 100)
@@ -78,10 +73,8 @@ export default function CouncilMemberDetail() {
     <div className="space-y-6">
       <Link to="/concejales" className="text-sm text-gray-500 hover:text-gray-900">&larr; Volver a Concejales</Link>
 
-      <div className="flex items-center gap-5">
-        <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gray-200 text-xl font-bold text-gray-600 flex-shrink-0">
-          {getInitials(person.name)}
-        </div>
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+        <PersonPhoto image={person.image} name={person.name} large />
         <div>
           <h1 className="text-2xl font-bold text-gray-900">
             {person.honorific_prefix && `${person.honorific_prefix} `}
@@ -96,7 +89,7 @@ export default function CouncilMemberDetail() {
             <h2 className="text-lg font-semibold text-gray-900">Perfil</h2>
             <dl className="mt-3 space-y-3">
               <Detail label="Nombre" value={person.name} />
-              <Detail label="Prefijo" value={person.honorific_prefix} />
+              <Detail label="Título o profesión" value={person.honorific_prefix || 'Título sin confirmar'} />
               <Detail label="Resumen" value={person.summary} />
             </dl>
           </section>
@@ -111,54 +104,43 @@ export default function CouncilMemberDetail() {
                     value={<ResolvedName entityType="posts" id={concejoMembership.post_id} />}
                   />
                 )}
-                {concejoMembership.start_date && (
-                  <Detail label="Desde" value={formatDate(concejoMembership.start_date)} />
-                )}
-                {concejoMembership.end_date && (
-                  <Detail label="Hasta" value={formatDate(concejoMembership.end_date)} />
-                )}
               </dl>
+              <h3 className="mt-5 text-sm font-semibold text-gray-900">Mandato en la banca</h3>
+              <dl className="mt-3 space-y-3">
+                <Detail label="Período" value={term.label || 'Sin período informado'} />
+              </dl>
+              {term.sourceUrl && (
+                <a href={term.sourceUrl} target="_blank" rel="noopener noreferrer"
+                  className="mt-3 inline-block text-xs text-blue-700 hover:underline">
+                  Fuente: Gobierno de Corrientes
+                </a>
+              )}
             </section>
           )}
 
           <section className="rounded-lg border border-gray-200 bg-white p-6">
             <h2 className="text-lg font-semibold text-gray-900">Afiliacion politica</h2>
             <dl className="mt-3 space-y-4">
-              {partyMemberships.length > 0 && (
-                <div>
-                  <dt className="text-xs font-medium uppercase text-gray-400">Partido</dt>
-                  <dd className="mt-0.5 space-y-1">
-                    {partyMemberships.map((m) => (
-                      <span key={m.id} className="block text-sm text-gray-900">
-                        <ResolvedName entityType="organizations" id={m.organization_id} />
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              )}
-              {allianceMembership && (
-                <div>
-                  <dt className="text-xs font-medium uppercase text-gray-400">Alianza electoral</dt>
-                  <dd className="mt-0.5 text-sm text-gray-900">
-                    <ResolvedName entityType="organizations" id={allianceMembership.organization_id} />
-                    {allianceMembership.start_date && (
-                      <span className="text-gray-400"> ({formatDate(allianceMembership.start_date)}
-                        {allianceMembership.end_date ? ` - ${formatDate(allianceMembership.end_date)}` : ''})
-                      </span>
-                    )}
-                  </dd>
-                </div>
-              )}
-              {blocMembership && (
-                <div>
-                  <dt className="text-xs font-medium uppercase text-gray-400">Bloque</dt>
-                  <dd className="mt-0.5 text-sm text-gray-900">
-                    <ResolvedName entityType="organizations" id={blocMembership.organization_id} />
-                  </dd>
-                </div>
-              )}
-              {partyMemberships.length === 0 && !allianceMembership && !blocMembership && (
-                <p className="text-sm text-gray-500">Sin afiliacion registrada</p>
+              {[
+                ['party', 'Partido'], ['bloc', 'Bloque'],
+                ['alliance', 'Alianza electoral'], ['association', 'Identificación adicional'],
+              ].map(([kind, label]) => {
+                const entries = politicalMemberships.filter((member) => politicalType(organizationMap.get(member.organization_id)) === kind)
+                return entries.length > 0 ? (
+                  <div key={kind}>
+                    <dt className="text-xs font-medium uppercase text-gray-400">{label}</dt>
+                    <dd className="mt-0.5 space-y-1">
+                      {entries.map((member) => (
+                        <span key={member.id} className="block text-sm text-gray-900">
+                          {kind === 'association' ? member.label : organizationMap.get(member.organization_id)?.name}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                ) : null
+              })}
+              {politicalMemberships.length === 0 && (
+                <p className="text-sm text-gray-500">Sin afiliación registrada</p>
               )}
             </dl>
           </section>

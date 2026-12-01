@@ -69,7 +69,7 @@ def _event_row(e: Event) -> dict:
         "status": _export_safe(e.status),
         "start_date": e.start_date or "",
         "end_date": e.end_date or "",
-        "quorum_achieved": "true" if e.quorum_achieved else "false",
+        "quorum_achieved": "" if e.quorum_achieved is None else "true" if e.quorum_achieved else "false",
         "organization_id": e.organization_id or "",
     }
 

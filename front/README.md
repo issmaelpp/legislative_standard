@@ -28,6 +28,35 @@ npm run test:watch   # Tests en modo watch
 npm run lint         # Linting (oxlint)
 ```
 
+## Inicio automático en Linux (systemd)
+
+Para mantener Vite activo sin depender de una terminal e iniciarlo al entrar
+a la sesión de usuario, ejecutar desde la raíz del repositorio:
+
+```bash
+mkdir -p ~/.config/systemd/user
+cp deploy/systemd/legislative-front.service ~/.config/systemd/user/
+cp deploy/systemd/legislative-api.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now legislative-api.service legislative-front.service
+```
+
+La unidad supone que el repositorio está en `~/proyectos/legislative_standard`
+y npm en `/usr/bin/npm`; ajustar `WorkingDirectory` y `ExecStart` si cambian.
+El frontend queda en `http://localhost:5173`; estas unidades inician la API en
+`127.0.0.1:8001` y configuran el proxy de Vite hacia ese puerto para evitar
+conflictos con otra aplicación en 8000. Requieren las dependencias instaladas en
+`front/node_modules` y `api/.venv`, y la configuración local de `api/.env`.
+Los servicios se reinician si fallan y se inician al entrar a la sesión de usuario.
+
+```bash
+systemctl --user status legislative-front.service
+journalctl --user -u legislative-front.service -n 50
+systemctl --user restart legislative-front.service
+systemctl --user disable --now legislative-front.service  # Desactivar
+systemctl --user disable --now legislative-api.service
+```
+
 ## Variable de Entorno
 
 Crear `front/.env`:

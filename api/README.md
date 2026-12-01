@@ -18,8 +18,8 @@ python -m pip install -r requirements.txt
 # 4. Crear admin inicial (la DB se crea automaticamente en SQLite)
 python -m app.database.seed_admin
 
-# 5. (Opcional) Poblar con datos de prueba
-python -m app.database.seed
+# 5. (Opcional) Poblar con la información pública del Concejo
+python -m app.database.seed_demo
 
 # 6. Iniciar servidor
 uvicorn app.main:app --reload
@@ -28,6 +28,47 @@ uvicorn app.main:app --reload
 API: `http://localhost:8000`
 Swagger: `http://localhost:8000/docs`
 ReDoc: `http://localhost:8000/redoc`
+
+El comando de carga incluye únicamente información pública del Concejo.
+Los ejemplos operativos están reservados para los fixtures de tests.
+Consultar [alcance y fuentes](../data/sources/README.md).
+El comando requiere SQLite y `ENVIRONMENT=development`; agrega registros faltantes
+sin borrar ni sobrescribir datos. El seeder anterior `app.database.seed` se conserva
+como fixture de los tests existentes.
+
+Para retirar ejemplos cargados anteriormente, ejecutar desde `api/`:
+
+```bash
+python -m app.database.remove_demo
+```
+
+La limpieza crea un respaldo en `data/backups/`, elimina registros simulados y
+cuentas de prueba identificadas por su nombre y correo originales, conserva al
+administrador y los registros documentales, y comprueba las claves foráneas.
+No elimina datos reales por tener un ID histórico con prefijo `demo-`.
+Retira también los quórums ficticios y las referencias a datos simulados.
+Las pestañas de sesiones permanecen disponibles y muestran su estado vacío
+cuando no hay registros reales. Los comandos `seed_admin` y `seed_demo` ya no
+crean cuentas ni registros de ejemplo al ejecutarlos desde la línea de comandos.
+
+### Órdenes de sesiones de 2026
+
+Desde `api/`, ejecutar `python -m app.database.import_session_orders_2026`.
+Requiere SQLite local, `ENVIRONMENT=development` y la institución del Concejo
+ya cargada. Usa `ordenes_2026.json` y contrasta los 740 bloques con el CSV de
+`data/sources/` antes de escribir. Crea un respaldo en `data/backups/` y carga 27 sesiones
+(III a XXIX), conservando las fichas, noticias y relaciones existentes.
+
+Los bloques se guardan en `session_order_item` y se consultan en
+`GET /api/v1/events/{event_id}/order-items`. Se distinguen orden de sesión,
+orden del día y bloques sin sección identificada; se preservan texto OCR,
+fragmentos, expedientes, despachos, comisiones y referencias a imágenes.
+No se deducen votaciones, aprobaciones ni asistencia a partir de un orden.
+Las imágenes originales no están incluidas en estos archivos.
+
+La importación se puede repetir sin duplicar registros. La VI sesión usa
+2026-05-05 según los archivos; la fecha anterior (2026-05-06) se conserva como
+discrepancia en sus fuentes. Las sesiones I y II no tienen órdenes en el conjunto.
 
 ## Credenciales
 
@@ -116,10 +157,22 @@ Todos los modelos Popolo con CRUD completo. Escritura requiere rol con permiso c
 
 ### Datos Abiertos
 
+Los objetos publicados en `/api/v1/feeds/popolo/{entity}` se validan contra los
+esquemas oficiales Popolo, incluidos sus formatos y referencias anidadas.
+Los órdenes de sesión y del día se conservan como extensiones de `Event`.
+Consultar el [perfil de conformidad y sus límites](../data/schemas/popolo/README.md).
+La API operativa y las exportaciones CSV/JSON son vistas locales distintas.
+
+Para verificar toda la base sin modificarla:
+
+```bash
+python -m app.database.audit_popolo
+```
+
 | Metodo | Endpoint | Descripcion | Auth |
 |--------|----------|-------------|:---:|
 | `GET` | `/api/v1/export/{collection}?format=csv\|json` | Exportar coleccion (8 colecciones) | Publico |
-| `GET` | `/api/v1/feeds/popolo/{entity}` | Feed Popolo (9 entidades) | Publico |
+| `GET` | `/api/v1/feeds/popolo/{entity}` | Feed Popolo (11 entidades, incluidos votos y conteos) | Publico |
 
 ### Comunicaciones al DEM
 
@@ -167,7 +220,7 @@ Mobile/native clients pueden usar Bearer token como fallback.
 
 ### Desarrollo (SQLite)
 
-Creada automaticamente al iniciar. Archivo: `legislative_standard.db`
+Creada automaticamente al iniciar. Archivo: `data/database/legislative_standard.db`, en la raíz del repositorio
 
 ### Produccion (PostgreSQL)
 

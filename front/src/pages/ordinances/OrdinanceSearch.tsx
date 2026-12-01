@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo } from 'react'
 import api from '@/lib/api'
+import { Link } from 'react-router-dom'
 import { formatDate } from '@/lib/utils'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import EmptyState from '@/components/shared/EmptyState'
@@ -160,6 +161,7 @@ export default function OrdinanceSearch() {
                 <th className="hidden px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 sm:table-cell">Fecha</th>
                 <th className="hidden px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 md:table-cell">Estado</th>
                 <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Resultado</th>
+                <th className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500">Documento</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
@@ -178,9 +180,9 @@ export default function OrdinanceSearch() {
                     )}
                   </td>
                   <td className="px-6 py-4 text-sm">
-                    <span className="font-medium text-gray-900">
+                    <Link to={`/ordenanzas/${motion.slug || motion.id}`} className="font-medium text-gray-900 hover:underline">
                       {motion.text.length > 100 ? motion.text.substring(0, motion.text.indexOf('\n') > 0 ? motion.text.indexOf('\n') : 100) + '...' : motion.text}
-                    </span>
+                    </Link>
                   </td>
                   <td className="hidden px-6 py-4 text-sm text-gray-500 sm:table-cell">
                     {formatDate(motion.date)}
@@ -196,6 +198,13 @@ export default function OrdinanceSearch() {
                     }`}>
                       {resultLabel(motion.result)}
                     </span>
+                  </td>
+                  <td className="px-6 py-4 text-sm">
+                    {motion.sources.filter((source) => source.kind === 'official_ordinance_pdf' && typeof source.local_url === 'string' && source.local_url.startsWith('/ordenanzas/2026/')).map((source, index) => (
+                      <a key={source.local_url as string} href={source.local_url as string} target="_blank" rel="noopener noreferrer" className="block whitespace-nowrap font-medium text-blue-700 hover:underline">
+                        {index === 0 ? 'Ver PDF ↗' : 'Otra copia ↗'}
+                      </a>
+                    ))}
                   </td>
                 </tr>
               ))}

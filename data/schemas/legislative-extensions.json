@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Legislative Standard extensions to Popolo",
+  "type": "object",
+  "properties": {
+    "extensions": {
+      "type": "object",
+      "properties": {
+        "legislative": {
+          "type": "object",
+          "properties": {
+            "order_items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "event_id", "position", "order_kind", "section", "text", "is_fragment", "review_status", "source"],
+                "properties": {
+                  "id": {"type": "string", "minLength": 1},
+                  "event_id": {"type": "string", "minLength": 1},
+                  "position": {"type": "integer", "minimum": 1},
+                  "order_kind": {"enum": ["session_order", "agenda", "unclassified"]},
+                  "section": {"type": "string"},
+                  "text": {"type": "string", "minLength": 1},
+                  "committee": {"type": ["string", "null"]},
+                  "expediente": {"type": ["string", "null"]},
+                  "despacho": {"type": ["string", "null"]},
+                  "item_type": {"type": ["string", "null"]},
+                  "is_fragment": {"type": "boolean"},
+                  "review_status": {"type": "string"},
+                  "source": {"type": "object"}
+                }
+              }
+            },
+            "document_summary": {"type": ["string", "null"]},
+            "document_date": {"type": ["string", "null"], "pattern": "^[0-9]{4}(-[0-9]{2}){0,2}$"},
+            "record_kind": {"type": "string"},
+            "date_values": {"type": "object", "additionalProperties": {"type": "string"}}
+          }
+        }
+      }
+    }
+  }
+}

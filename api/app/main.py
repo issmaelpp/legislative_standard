@@ -8,6 +8,7 @@ from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
 from app.config import settings
+from app.data_paths import STATIC_DIR
 from app.core.limiter import limiter, public_read_limit
 from app.db import init_db
 from app.routes.people import router as people_router
@@ -160,7 +161,7 @@ app.add_middleware(
     allow_headers=["Content-Type", "Authorization", "X-Requested-With"],
 )
 
-app.mount("/static", StaticFiles(directory="app/static"), name="static")
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 app.include_router(web_router)
 app.include_router(auth_router, prefix=settings.API_V1_STR)

@@ -90,6 +90,7 @@ export default function App() {
               <Route path="concejales" element={<CouncilMemberList />} />
               <Route path="concejales/:id" element={<CouncilMemberDetail />} />
               <Route path="ordenanzas" element={<OrdinanceSearch />} />
+              <Route path="ordenanzas/:id" element={<MotionDetail ordinance />} />
               <Route path="seguimiento" element={<NoteTracking />} />
               <Route path="seguimiento/:tracking" element={<NoteTrackingResult />} />
               <Route path="datos-abiertos" element={<OpenData />} />
