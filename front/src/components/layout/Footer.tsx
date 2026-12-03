@@ -9,9 +9,6 @@ export default function Footer() {
           <p className="text-sm text-gray-500">
             WhatsApp: +54 9 3772 30-8480 | concejodeliberantelibres.gob.ar
           </p>
-          <p className="text-sm text-gray-400">
-            &copy; {new Date().getFullYear()} Todos los derechos reservados
-          </p>
         </div>
       </div>
     </footer>
