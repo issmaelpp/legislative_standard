@@ -4,6 +4,7 @@ import api from '@/lib/api'
 import type { Person } from '@/types'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import EmptyState from '@/components/shared/EmptyState'
+import PersonPhoto from '@/components/shared/PersonPhoto'
 import { GENDER_OPTIONS, enumLabel } from '@/lib/options'
 
 export default function PeopleList() {
@@ -78,7 +79,10 @@ export default function PeopleList() {
                 {people.map((person) => (
                   <tr key={person.id} className="transition-colors hover:bg-gray-50">
                     <td className="px-6 py-4 text-sm font-medium text-gray-900">
-                      {person.name}
+                      <div className="flex items-center gap-3">
+                        <PersonPhoto image={person.image} name={person.name} />
+                        <span>{person.name}</span>
+                      </div>
                     </td>
                     <td className="hidden px-6 py-4 text-sm text-gray-500 md:table-cell">
                       {person.email || '-'}

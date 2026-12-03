@@ -1,13 +1,14 @@
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import Optional
+from app.data_paths import SQLITE_PATH
 
 
 class Settings(BaseSettings):
     PROJECT_NAME: str = "Popolo Legislative Standard API"
     ENVIRONMENT: str = "development"
     API_V1_STR: str = "/api/v1"
-    DATABASE_URL: str = "sqlite:///./legislative_standard.db"
+    DATABASE_URL: str = "sqlite:///" + str(SQLITE_PATH)
 
     # JWT Configuration
     SECRET_KEY: str = "change-me-in-production-use-a-64-char-random-key-here!!!"

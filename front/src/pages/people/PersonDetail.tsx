@@ -4,6 +4,7 @@ import api from '@/lib/api'
 import type { Person, Membership } from '@/types'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import ResolvedName from '@/components/shared/ResolvedName'
+import PersonPhoto from '@/components/shared/PersonPhoto'
 import { GENDER_OPTIONS, CONTACT_TYPE_OPTIONS, ROLE_OPTIONS, enumLabel } from '@/lib/options'
 
 export default function PersonDetail() {
@@ -45,7 +46,9 @@ export default function PersonDetail() {
     <div className="space-y-6">
       <Link to="/personas" className="text-sm text-gray-500 hover:text-gray-900">&larr; Volver a Personas</Link>
 
-      <div className="space-y-1">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+        <PersonPhoto image={person.image} name={person.name} large />
+        <div className="space-y-1">
         <h1 className="text-2xl font-bold text-gray-900">
           {person.honorific_prefix && `${person.honorific_prefix} `}
           {person.name}
@@ -56,6 +59,7 @@ export default function PersonDetail() {
         {person.pronouns && (
           <p className="text-sm text-gray-400">({person.pronouns})</p>
         )}
+        </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
@@ -75,7 +79,7 @@ export default function PersonDetail() {
           {person.biography && (
             <div className="rounded-lg border border-gray-200 bg-white p-6">
               <h2 className="text-lg font-semibold text-gray-900">Biografia</h2>
-              <p className="mt-2 text-sm text-gray-600">{person.biography}</p>
+              <p className="mt-2 whitespace-pre-line text-sm text-gray-600">{person.biography}</p>
             </div>
           )}
 

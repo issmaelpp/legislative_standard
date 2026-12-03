@@ -36,12 +36,12 @@ function getStatusBadge(status: string | null | undefined) {
 export default function SessionList() {
   const [sessions, setSessions] = useState<Event[]>([])
   const [loading, setLoading] = useState(true)
-  const [classification, setClassification] = useState('ordinary_session')
+  const [classification, setClassification] = useState('')
   const [status, setStatus] = useState('')
 
   useEffect(() => {
     setLoading(true)
-    const params: Record<string, string | number> = { limit: 50 }
+    const params: Record<string, string | number> = { limit: 100 }
     if (classification) params.classification = classification
     if (status) params.status = status
 
@@ -124,12 +124,17 @@ export default function SessionList() {
                 </p>
               )}
               <div className="mt-3 flex flex-wrap items-center gap-4 text-sm">
-                <span className={`inline-flex items-center gap-1 font-medium ${session.quorum_achieved ? 'text-green-600' : 'text-red-600'}`}>
-                  {session.quorum_achieved ? '\u2713' : '\u2717'} Quorum: {session.quorum_achieved ? 'SI' : 'NO'}
+                <span className={`inline-flex items-center gap-1 font-medium ${session.quorum_achieved == null ? 'text-gray-500' : session.quorum_achieved ? 'text-green-600' : 'text-red-600'}`}>
+                  Quórum: {session.quorum_achieved == null ? 'No informado' : session.quorum_achieved ? 'Sí' : 'No'}
                 </span>
                 {session.members_present_at_opening != null && (
                   <span className="text-gray-500">{session.members_present_at_opening} miembros presentes</span>
                 )}
+                {session.links?.filter((link) => link.note === 'Noticia oficial de la sesión' && typeof link.url === 'string' && link.url.startsWith('https://')).map((link) => (
+                  <a key={link.url as string} href={link.url as string} target="_blank" rel="noopener noreferrer" className="font-medium text-blue-700 hover:underline">
+                    Leer noticia oficial ↗
+                  </a>
+                ))}
               </div>
             </div>
           ))}

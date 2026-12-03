@@ -7,7 +7,10 @@ export function cn(...inputs: ClassValue[]) {
 export function formatDate(dateStr: string | null | undefined): string {
   if (!dateStr) return '-'
   try {
-    return new Date(dateStr).toLocaleDateString('es-AR', {
+    // Una fecha sin hora es un día del calendario local, no la medianoche UTC.
+    const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(dateStr) ? `${dateStr}T00:00:00` : dateStr)
+    if (Number.isNaN(date.getTime())) return dateStr
+    return date.toLocaleDateString('es-AR', {
       year: 'numeric',
       month: 'long',
       day: 'numeric',

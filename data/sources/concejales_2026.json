@@ -1,0 +1,381 @@
+{
+  "sources": {
+    "institutional": {
+      "url": "https://www.concejodeliberantelibres.gob.ar/concejales",
+      "accessed_at": "2026-10-09",
+      "note": "Nombres, cargos e imágenes publicados por el Concejo."
+    },
+    "profiles": {
+      "url": "urn:legislative-standard:concejales-csv-2026-10-12",
+      "note": "Nombres, profesiones, identificación política y comisiones aportados por el usuario en CSV y consolidados en este JSON. Sin verificación externa adicional.",
+      "file": "app/database/demo/concejales_2026.json",
+      "accessed_at": "2026-10-12"
+    },
+    "terms": {
+      "url": "https://munired.mcypcorrientes.gob.ar/municipios-de-corrientes/paso-de-los-libres",
+      "accessed_at": "2026-10-12",
+      "note": "Períodos publicados por Munired, Gobierno de Corrientes. La fuente informa años, no fechas exactas de asunción o finalización. Se conserva el nombre del CSV; Munired presenta variantes Mateos Arias, Lizandro Vera y Balbi. El período corresponde a la banca, no a la mesa directiva."
+    }
+  },
+  "committees": [
+    {
+      "id": "demo-org-com-leg",
+      "name": "Legislación, Hacienda y Obras Públicas"
+    },
+    {
+      "id": "demo-org-com-cultura",
+      "name": "Cultura, Educación, Salud Pública, Acción Social, Ecología, Medio Ambiente, Mercosur, Deporte, Turismo, Prensa y Propaganda"
+    }
+  ],
+  "people": [
+    {
+      "key": "vischi",
+      "name": "Vischi Oscar Jorge ",
+      "profession": "Abogado",
+      "position": "Presidente",
+      "role": "president",
+      "image": {
+        "url": "https://www.concejodeliberantelibres.gob.ar/images/autoridades/1-vischi.png",
+        "local": "/demo/concejales/vischi.png"
+      },
+      "political_affiliations": [
+        {
+          "kind": "party",
+          "name": "ECO",
+          "label": "ECO"
+        },
+        {
+          "kind": "association",
+          "name": "Primero Libres",
+          "label": "Primero Libres"
+        }
+      ],
+      "committee_id": null,
+      "term": {
+        "start_year": 2025,
+        "end_year": 2029
+      }
+    },
+    {
+      "key": "bonpland",
+      "name": "Bonpland Tania Soledad ",
+      "profession": "Abogada",
+      "position": "Vice Presidente 1º",
+      "role": "vice_president",
+      "image": {
+        "url": "https://www.concejodeliberantelibres.gob.ar/images/autoridades/2-bonpland.png",
+        "local": "/demo/concejales/bonpland.png"
+      },
+      "political_affiliations": [
+        {
+          "kind": "party",
+          "name": "Unión Cívica Radical (UCR)",
+          "label": "Unión Cívica Radical (UCR)"
+        },
+        {
+          "kind": "alliance",
+          "name": "Vamos Corrientes",
+          "label": "alianza Vamos Corrientes"
+        }
+      ],
+      "committee_id": "demo-org-com-leg",
+      "term": {
+        "start_year": 2023,
+        "end_year": 2027
+      }
+    },
+    {
+      "key": "nunez",
+      "name": "Núñez Fernando Maximiliano ",
+      "profession": null,
+      "position": "Vice Presidente 2º",
+      "role": "vice_president",
+      "image": {
+        "url": "https://www.concejodeliberantelibres.gob.ar/images/autoridades/3-nunez.png",
+        "local": "/demo/concejales/nunez.png"
+      },
+      "political_affiliations": [
+        {
+          "kind": "party",
+          "name": "Movimiento de Integración y Desarrollo (MID)",
+          "label": "Movimiento de Integración y Desarrollo (MID)"
+        },
+        {
+          "kind": "alliance",
+          "name": "Vamos Corrientes",
+          "label": "alianza Vamos Corrientes"
+        }
+      ],
+      "committee_id": "demo-org-com-cultura",
+      "term": {
+        "start_year": 2025,
+        "end_year": 2029
+      }
+    },
+    {
+      "key": "almeida",
+      "name": "Almeida Matías Adrián",
+      "profession": "Abogado",
+      "position": "Concejal",
+      "role": "member",
+      "image": {
+        "url": "https://www.concejodeliberantelibres.gob.ar/images/autoridades/4-almeida.png",
+        "local": "/demo/concejales/almeida.png"
+      },
+      "political_affiliations": [
+        {
+          "kind": "party",
+          "name": "Unión Cívica Radical (UCR)",
+          "label": "Unión Cívica Radical (UCR)"
+        },
+        {
+          "kind": "alliance",
+          "name": "Vamos Corrientes",
+          "label": "alianza Vamos Corrientes"
+        }
+      ],
+      "committee_id": "demo-org-com-leg",
+      "term": {
+        "start_year": 2025,
+        "end_year": 2029
+      }
+    },
+    {
+      "key": "vera",
+      "name": "Vera Lisandro Pablo ",
+      "profession": "Abogado",
+      "position": "Concejal",
+      "role": "member",
+      "image": {
+        "url": "https://www.concejodeliberantelibres.gob.ar/images/autoridades/5-vera.png",
+        "local": "/demo/concejales/vera.png"
+      },
+      "political_affiliations": [
+        {
+          "kind": "party",
+          "name": "La Libertad Avanza (LLA)",
+          "label": "La Libertad Avanza (LLA)"
+        }
+      ],
+      "committee_id": "demo-org-com-leg",
+      "term": {
+        "start_year": 2023,
+        "end_year": 2027
+      }
+    },
+    {
+      "key": "fernandez",
+      "name": "Fernández Adriana Rita de Luján",
+      "profession": null,
+      "position": "Concejal",
+      "role": "member",
+      "image": {
+        "url": "https://www.concejodeliberantelibres.gob.ar/images/autoridades/6-fernandez.png",
+        "local": "/demo/concejales/fernandez.png"
+      },
+      "political_affiliations": [
+        {
+          "kind": "bloc",
+          "name": "Bloque Partido Justicialista (PJ)",
+          "label": "Bloque Partido Justicialista (PJ)"
+        },
+        {
+          "kind": "alliance",
+          "name": "Unión por Libres",
+          "label": "alianza Unión por Libres"
+        }
+      ],
+      "committee_id": "demo-org-com-cultura",
+      "term": {
+        "start_year": 2023,
+        "end_year": 2027
+      }
+    },
+    {
+      "key": "cuevas",
+      "name": "Cuevas Marcelo José",
+      "profession": "Contador",
+      "position": "Concejal",
+      "role": "member",
+      "image": {
+        "url": "https://www.concejodeliberantelibres.gob.ar/images/autoridades/7-cuevas.png",
+        "local": "/demo/concejales/cuevas.png"
+      },
+      "political_affiliations": [
+        {
+          "kind": "party",
+          "name": "Partido Justicialista (PJ)",
+          "label": "Partido Justicialista (PJ)"
+        },
+        {
+          "kind": "alliance",
+          "name": "Limpiar Corrientes",
+          "label": "alianza Limpiar Corrientes"
+        }
+      ],
+      "committee_id": "demo-org-com-leg",
+      "term": {
+        "start_year": 2025,
+        "end_year": 2029
+      }
+    },
+    {
+      "key": "arias",
+      "name": "Arias Miguel Mateo",
+      "profession": "Médico veterinario",
+      "position": "Concejal",
+      "role": "member",
+      "image": {
+        "url": "https://www.concejodeliberantelibres.gob.ar/images/autoridades/8-arias.png",
+        "local": "/demo/concejales/arias.png"
+      },
+      "political_affiliations": [
+        {
+          "kind": "bloc",
+          "name": "Bloque Partido Justicialista (PJ)",
+          "label": "Bloque Partido Justicialista (PJ)"
+        },
+        {
+          "kind": "alliance",
+          "name": "Unión por Libres",
+          "label": "alianza Unión por Libres"
+        }
+      ],
+      "committee_id": "demo-org-com-cultura",
+      "term": {
+        "start_year": 2023,
+        "end_year": 2027
+      }
+    },
+    {
+      "key": "bares",
+      "name": "Barés César Donaldo",
+      "profession": "Contador",
+      "position": "Concejal",
+      "role": "member",
+      "image": {
+        "url": "https://www.concejodeliberantelibres.gob.ar/images/autoridades/9-bares.png",
+        "local": "/demo/concejales/bares.png"
+      },
+      "political_affiliations": [
+        {
+          "kind": "bloc",
+          "name": "Bloque Partido Justicialista (PJ)",
+          "label": "Bloque Partido Justicialista (PJ)"
+        },
+        {
+          "kind": "alliance",
+          "name": "Unión por Libres",
+          "label": "alianza Unión por Libres"
+        }
+      ],
+      "committee_id": "demo-org-com-leg",
+      "term": {
+        "start_year": 2023,
+        "end_year": 2027
+      }
+    },
+    {
+      "key": "baldi",
+      "name": "Baldi Carolina Daiana",
+      "profession": "Licenciada en Psicopedagogía",
+      "position": "Concejal",
+      "role": "member",
+      "image": {
+        "url": "https://www.concejodeliberantelibres.gob.ar/images/autoridades/10-baldi.png",
+        "local": "/demo/concejales/baldi.png"
+      },
+      "political_affiliations": [
+        {
+          "kind": "party",
+          "name": "Partido Justicialista (PJ)",
+          "label": "Partido Justicialista (PJ)"
+        },
+        {
+          "kind": "alliance",
+          "name": "Limpiar Corrientes",
+          "label": "alianza Limpiar Corrientes"
+        }
+      ],
+      "committee_id": "demo-org-com-cultura",
+      "term": {
+        "start_year": 2025,
+        "end_year": 2029
+      }
+    },
+    {
+      "key": "danuzzo",
+      "name": "Danuzzo María del Carmen",
+      "profession": "Maestra",
+      "position": "Concejal",
+      "role": "member",
+      "image": {
+        "url": "https://www.concejodeliberantelibres.gob.ar/images/autoridades/11-danuzzo.png",
+        "local": "/demo/concejales/danuzzo.png"
+      },
+      "political_affiliations": [
+        {
+          "kind": "alliance",
+          "name": "Vamos Corrientes",
+          "label": "Vamos Corrientes (VC)"
+        }
+      ],
+      "committee_id": "demo-org-com-cultura",
+      "term": {
+        "start_year": 2025,
+        "end_year": 2029
+      }
+    },
+    {
+      "key": "barboza",
+      "name": "Barboza Félix Ricardo",
+      "profession": "Ex comisario",
+      "position": "Concejal",
+      "role": "member",
+      "image": {
+        "url": "https://www.concejodeliberantelibres.gob.ar/images/autoridades/12-barboza.png",
+        "local": "/demo/concejales/barboza.png"
+      },
+      "political_affiliations": [
+        {
+          "kind": "alliance",
+          "name": "Vamos Corrientes",
+          "label": "Vamos Corrientes"
+        }
+      ],
+      "committee_id": "demo-org-com-leg",
+      "term": {
+        "start_year": 2023,
+        "end_year": 2027
+      }
+    },
+    {
+      "key": "espinoza",
+      "name": "Espinoza Susana Catalina",
+      "profession": "Médica pediatra",
+      "position": "Concejal",
+      "role": "member",
+      "image": {
+        "url": "https://www.concejodeliberantelibres.gob.ar/images/autoridades/13-espinoza.png",
+        "local": "/demo/concejales/espinoza.png"
+      },
+      "political_affiliations": [
+        {
+          "kind": "party",
+          "name": "Unión Cívica Radical (UCR)",
+          "label": "Unión Cívica Radical (UCR)"
+        },
+        {
+          "kind": "alliance",
+          "name": "Vamos Corrientes",
+          "label": "alianza Vamos Corrientes"
+        }
+      ],
+      "committee_id": "demo-org-com-cultura",
+      "term": {
+        "start_year": 2025,
+        "end_year": 2029
+      }
+    }
+  ]
+}

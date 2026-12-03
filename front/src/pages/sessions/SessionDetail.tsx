@@ -4,6 +4,7 @@ import api from '@/lib/api'
 import { formatDate } from '@/lib/utils'
 import ResolvedName from '@/components/shared/ResolvedName'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
+import SessionOrderTable, { type SessionOrderItem } from '@/components/shared/SessionOrderTable'
 import {
   EVENT_CLASSIFICATION_OPTIONS,
   EVENT_STATUS_OPTIONS,
@@ -21,6 +22,7 @@ import { useSlug } from '@/hooks/useSlug'
 
 const TABS = [
   { key: 'info', label: 'Informacion' },
+  { key: 'session-order', label: 'Orden de sesión' },
   { key: 'agenda', label: 'Orden del Dia' },
   { key: 'attendance', label: 'Asistencia' },
   { key: 'votes', label: 'Votaciones' },
@@ -87,6 +89,8 @@ export default function SessionDetail() {
   const [tab, setTab] = useState<string>('info')
 
   const [agendaItems, setAgendaItems] = useState<AgendaItem[]>([])
+  const [orderItems, setOrderItems] = useState<SessionOrderItem[]>([])
+  const [ordersError, setOrdersError] = useState(false)
   const [attendance, setAttendance] = useState<AttendanceRecord[]>([])
   const [votes, setVotes] = useState<VoteEvent[]>([])
   const [minutesList, setMinutesList] = useState<Minutes[]>([])
@@ -102,8 +106,11 @@ export default function SessionDetail() {
       api.get('/vote-events/', { params: { legislative_session_id: event.id } }),
       api.get('/minutes/', { params: { event_id: event.id } }),
       api.get('/speeches/', { params: { event_id: event.id } }),
+      api.get(`/events/${event.id}/order-items`),
     ])
-      .then(([agRes, attRes, voteRes, minRes, speechRes]) => {
+      .then(([agRes, attRes, voteRes, minRes, speechRes, ordersRes]) => {
+        setOrderItems(ordersRes.status === 'fulfilled' ? extractItems<SessionOrderItem>(ordersRes.value) : [])
+        setOrdersError(ordersRes.status === 'rejected')
         setAgendaItems(agRes.status === 'fulfilled' ? [...extractItems<AgendaItem>(agRes.value)].sort((a, b) => a.order - b.order) : [])
         setAttendance(attRes.status === 'fulfilled' ? extractItems<AttendanceRecord>(attRes.value) : [])
         setVotes(voteRes.status === 'fulfilled' ? extractItems<VoteEvent>(voteRes.value) : [])
@@ -151,9 +158,15 @@ export default function SessionDetail() {
           </span>
         )}
         {event.description && (
-          <p className="mt-3 text-sm text-gray-700 whitespace-pre-wrap">{event.description}</p>
+          <p className="mt-3 text-sm text-gray-700">{event.description.split('\n')[0]}</p>
         )}
       </div>
+
+      {event.sources?.some((source) => source.kind === 'session_orders_2026' && source.date_discrepancy) && (
+        <p className="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">
+          La fecha de esta ficha se actualizó según el archivo de órdenes; difiere de la fecha registrada anteriormente en la noticia.
+        </p>
+      )}
 
       <div className="border-b border-gray-200">
         <nav className="flex gap-1 -mb-px overflow-x-auto" role="tablist">
@@ -180,20 +193,29 @@ export default function SessionDetail() {
               <InfoTab event={event} />
             )}
             {tab === 'agenda' && (
-              <AgendaTab items={agendaItems} />
+              event.sources?.some((source) => source.kind === 'session_orders_2026')
+                ? ordersError ? <p role="alert">No se pudieron cargar los órdenes. Volvé a cargar la página.</p>
+                  : <SessionOrderTable items={orderItems.filter((item) => item.order_kind === 'agenda')} title="Orden del día" />
+                : <AgendaTab items={agendaItems} />
             )}
-            {tab === 'attendance' && (
-              <AttendanceTab records={attendance} />
+            {tab === 'session-order' && (
+              event.sources?.some((source) => source.kind === 'session_orders_2026')
+                ? ordersError ? <p role="alert">No se pudieron cargar los órdenes. Volvé a cargar la página.</p>
+                  : <div className="space-y-6">
+                      <SessionOrderTable items={orderItems.filter((item) => item.order_kind === 'session_order')} title="Orden de sesión" />
+                      {orderItems.some((item) => item.order_kind === 'unclassified') && (
+                        <div className="space-y-3">
+                          <p className="text-sm text-amber-800">Estos bloques no tienen una sección identificable en el archivo. Se conservan aquí para revisión, sin asignarlos a ninguno de los dos órdenes.</p>
+                          <SessionOrderTable items={orderItems.filter((item) => item.order_kind === 'unclassified')} title="Bloques sin sección identificada" />
+                        </div>
+                      )}
+                    </div>
+                : <div className="rounded-lg border border-gray-200 p-8 text-center text-sm text-gray-500">No hay un orden de sesión cargado</div>
             )}
-            {tab === 'votes' && (
-              <VotesTab votes={votes} />
-            )}
-            {tab === 'minutes' && (
-              <MinutesTab minutes={minutesList} />
-            )}
-            {tab === 'speeches' && (
-              <SpeechesTab speeches={speeches} />
-            )}
+            {tab === 'attendance' && <AttendanceTab records={attendance} />}
+            {tab === 'votes' && <VotesTab votes={votes} />}
+            {tab === 'minutes' && <MinutesTab minutes={minutesList} />}
+            {tab === 'speeches' && <SpeechesTab speeches={speeches} />}
           </>
         )}
       </div>
@@ -230,8 +252,8 @@ function InfoTab({ event }: { event: Event }) {
           <div>
             <dt className="text-xs font-medium uppercase text-gray-400">Quorum</dt>
             <dd className="mt-0.5">
-              <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${event.quorum_achieved ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
-                {event.quorum_achieved ? 'Alcanzado' : 'No alcanzado'}
+              <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${event.quorum_achieved == null ? 'bg-gray-100 text-gray-600' : event.quorum_achieved ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+                {event.quorum_achieved == null ? 'No informado' : event.quorum_achieved ? 'Alcanzado' : 'No alcanzado'}
               </span>
             </dd>
           </div>
@@ -283,17 +305,22 @@ function InfoTab({ event }: { event: Event }) {
 
       {event.description && (
         <div className="rounded-lg border border-gray-200 bg-white p-5 sm:col-span-2">
-          <h3 className="text-sm font-semibold text-gray-900">Descripcion</h3>
+          <h3 className="text-sm font-semibold text-gray-900">{event.sources?.some((source) => source.kind === 'official_session_news') ? 'Información publicada sobre la sesión' : 'Descripción'}</h3>
           <p className="mt-3 text-sm text-gray-700 whitespace-pre-wrap">{event.description}</p>
+          {event.links?.filter((link) => link.note === 'Noticia oficial de la sesión' && typeof link.url === 'string' && link.url.startsWith('https://')).map((link) => (
+            <a key={link.url as string} href={link.url as string} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex text-sm font-medium text-blue-700 hover:underline">
+              Leer la noticia completa en el sitio del Concejo ↗
+            </a>
+          ))}
         </div>
       )}
     </div>
   )
 }
 
-function AgendaTab({ items }: { items: AgendaItem[] }) {
+function AgendaTab({ items, emptyMessage = 'No hay puntos en el orden del dia' }: { items: AgendaItem[]; emptyMessage?: string }) {
   if (items.length === 0) {
-    return <div className="rounded-lg border border-gray-200 p-8 text-center text-sm text-gray-500">No hay puntos en el orden del dia</div>
+    return <div className="rounded-lg border border-gray-200 p-8 text-center text-sm text-gray-500">{emptyMessage}</div>
   }
 
   return (
@@ -329,6 +356,7 @@ function AgendaTab({ items }: { items: AgendaItem[] }) {
     </div>
   )
 }
+
 
 function AttendanceTab({ records }: { records: AttendanceRecord[] }) {
   if (records.length === 0) {

@@ -37,7 +37,7 @@ class PersonBase(SQLModel):
     @field_validator("birth_date", "death_date")
     @classmethod
     def _check_date(cls, v: str | None) -> str | None:
-        return validate_optional_date(v)
+        return validate_optional_date(v, allow_time=False)
 
 class Person(PersonBase, TimestampsMixin, table=True):
     id: Optional[str] = Field(default=None, primary_key=True)

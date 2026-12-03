@@ -8,6 +8,9 @@ dist/
 __pycache__/
 *.py[cod]
 *.db
+*.db-wal
+*.db-shm
+*.db-journal
 .env
 .venv/
 

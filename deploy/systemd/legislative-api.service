@@ -1,0 +1,13 @@
+[Unit]
+Description=Legislative Standard - API de desarrollo
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/proyectos/legislative_standard/api
+ExecStart=%h/proyectos/legislative_standard/api/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

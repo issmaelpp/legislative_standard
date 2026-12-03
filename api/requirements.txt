@@ -14,3 +14,4 @@ slowapi==0.1.10
 fpdf2>=2.7.0
 google-auth==2.55.2
 email-validator==2.2.0
+jsonschema[format-nongpl]==4.26.0

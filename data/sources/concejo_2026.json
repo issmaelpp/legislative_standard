@@ -1,0 +1,487 @@
+{
+  "checked_at": "2026-10-09",
+  "base_url": "https://www.concejodeliberantelibres.gob.ar/",
+  "sessions": [
+    {
+      "date": "2026-04-01",
+      "name": "Apertura de Sesiones Ordinarias 2026",
+      "summary": "Apertura del período legislativo con mensajes de Presidencia y del Ejecutivo.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-04-01",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-04-01.json"
+    },
+    {
+      "date": "2026-04-08",
+      "name": "II° Sesión Ordinaria",
+      "summary": "Organización del trabajo en comisiones y recepción de propuestas de la comunidad.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-04-08",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-04-08.json"
+    },
+    {
+      "date": "2026-04-15",
+      "name": "III° Sesión Ordinaria",
+      "summary": "Análisis de expedientes vecinales y presentación de iniciativas ambientales y educativas.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-04-15",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-04-15.json"
+    },
+    {
+      "date": "2026-04-22",
+      "name": "IV° Sesión Ordinaria",
+      "summary": "Tratamiento de la emergencia sanitaria y de iniciativas comunitarias.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-04-22",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-04-22.json"
+    },
+    {
+      "date": "2026-04-29",
+      "name": "V° Sesión Ordinaria",
+      "summary": "Protección de personas mayores y asuntos de interés local.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-04-29",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-04-29.json"
+    },
+    {
+      "date": "2026-05-06",
+      "name": "VI° Sesión Ordinaria",
+      "summary": "Ampliación del cementerio y medidas para recolectar colillas de cigarrillos.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-05-06",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-05-06.json"
+    },
+    {
+      "date": "2026-05-13",
+      "name": "VII° Sesión Ordinaria",
+      "summary": "Expedientes sobre vehículos municipales, asistencia y reconocimientos.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-05-13",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-05-13.json"
+    },
+    {
+      "date": "2026-05-20",
+      "name": "VIII° Sesión Ordinaria",
+      "summary": "Ingreso de la reforma de la Carta Orgánica y debate sobre transporte estudiantil.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-05-20",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-05-20.json"
+    },
+    {
+      "date": "2026-05-27",
+      "name": "IX° Sesión Ordinaria",
+      "summary": "Regulación de movilidad personal y tratamiento de despachos.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-05-27",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-05-27.json"
+    },
+    {
+      "date": "2026-06-03",
+      "name": "X° Sesión Ordinaria",
+      "summary": "Defensa del servicio meteorológico y acciones contra la violencia de género.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-06-03",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-06-03.json"
+    },
+    {
+      "date": "2026-06-10",
+      "name": "XI° Sesión Ordinaria",
+      "summary": "Espacios públicos y solicitud de una oficina de protección de la niñez.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-06-10",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-06-10.json"
+    },
+    {
+      "date": "2026-06-17",
+      "name": "XII° Sesión Ordinaria",
+      "summary": "Proyecto de izamiento de la bandera y reconocimiento de una muestra artística.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-06-17",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-06-17.json"
+    },
+    {
+      "date": "2026-06-24",
+      "name": "XIII° Sesión Ordinaria",
+      "summary": "Banco de medicamentos y reconocimiento de iniciativas solidarias.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-06-24",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-06-24.json"
+    },
+    {
+      "date": "2026-07-01",
+      "name": "XIV° Sesión Ordinaria",
+      "summary": "Aprobación de iniciativas sobre símbolos patrios y protección de la infancia.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-07-01",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-07-01.json"
+    },
+    {
+      "date": "2026-07-08",
+      "name": "XV° Sesión Ordinaria",
+      "summary": "Comercios con atención permanente, transporte y actividades deportivas.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-07-08",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-07-08.json"
+    },
+    {
+      "date": "2026-07-29",
+      "name": "XVI° Sesión Ordinaria",
+      "summary": "Ingreso del veto al banco de medicamentos y primera lectura del leasing municipal.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-07-29",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-07-29.json"
+    },
+    {
+      "date": "2026-08-05",
+      "name": "XVII° Sesión Ordinaria",
+      "summary": "Salud mental, arte y segunda lectura de la venta de bienes municipales.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-08-05",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-08-05.json"
+    },
+    {
+      "date": "2026-08-12",
+      "name": "XVIII° Sesión Ordinaria",
+      "summary": "Segunda lectura del leasing de maquinaria y propuestas educativas.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-08-12",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-08-12.json"
+    },
+    {
+      "date": "2026-08-19",
+      "name": "XIX° Sesión Ordinaria",
+      "summary": "Prevención del suicidio, literatura y accesibilidad.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-08-19",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-08-19.json"
+    },
+    {
+      "date": "2026-08-26",
+      "name": "XX° Sesión Ordinaria",
+      "summary": "Políticas de cuidado, actividades escolares y pedidos vecinales.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-08-26",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-08-26.json"
+    },
+    {
+      "date": "2026-09-02",
+      "name": "XXI° Sesión Ordinaria",
+      "summary": "Orientación educativa y reconocimientos culturales.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-09-02",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-09-02.json"
+    },
+    {
+      "date": "2026-09-23",
+      "name": "XXIV° Sesión Ordinaria",
+      "summary": "Primera lectura de la reforma municipal y aprobación de programas educativos y preventivos.",
+      "url": "https://www.concejodeliberantelibres.gob.ar/noticia?id=2026-09-23",
+      "data_url": "https://www.concejodeliberantelibres.gob.ar/blog/data/2026-09-23.json"
+    }
+  ],
+  "projects": [
+    {
+      "key": "emergencia-sanitaria",
+      "title": "Emergencia sanitaria local",
+      "classification": "ordinance",
+      "date": "2026-04-22",
+      "status": "passed",
+      "source_dates": [
+        "2026-04-22"
+      ]
+    },
+    {
+      "key": "personas-mayores",
+      "title": "Adhesión a la protección provincial de personas mayores",
+      "classification": "ordinance",
+      "date": "2026-04-29",
+      "status": "passed",
+      "source_dates": [
+        "2026-04-29"
+      ]
+    },
+    {
+      "key": "nichos",
+      "title": "Autorización para ampliar el Cementerio de la Santa Cruz",
+      "classification": "ordinance",
+      "date": "2026-05-06",
+      "status": "passed",
+      "source_dates": [
+        "2026-05-06"
+      ]
+    },
+    {
+      "key": "colillas",
+      "title": "Recolección y gestión municipal de colillas",
+      "classification": "ordinance",
+      "date": "2026-05-06",
+      "status": "passed",
+      "source_dates": [
+        "2026-05-06"
+      ]
+    },
+    {
+      "key": "movilidad",
+      "title": "Regulación de vehículos de movilidad personal",
+      "classification": "ordinance",
+      "date": "2026-05-27",
+      "status": "passed",
+      "source_dates": [
+        "2026-05-27"
+      ]
+    },
+    {
+      "key": "meteorologico",
+      "title": "Defensa del Servicio Meteorológico Nacional",
+      "classification": "communication",
+      "date": "2026-06-03",
+      "status": "passed",
+      "source_dates": [
+        "2026-06-03"
+      ]
+    },
+    {
+      "key": "ni-una-menos",
+      "title": "Reconocimiento y concientización por Ni Una Menos",
+      "classification": "declaration",
+      "date": "2026-06-03",
+      "status": "passed",
+      "source_dates": [
+        "2026-06-03"
+      ]
+    },
+    {
+      "key": "dipna",
+      "title": "Solicitud de una oficina local de protección de la niñez",
+      "classification": "communication",
+      "date": "2026-06-10",
+      "status": "passed",
+      "source_dates": [
+        "2026-06-10"
+      ]
+    },
+    {
+      "key": "museo-guara",
+      "title": "Interés municipal de la muestra El Museo del Guara",
+      "classification": "resolution",
+      "date": "2026-06-17",
+      "status": "passed",
+      "source_dates": [
+        "2026-06-17"
+      ]
+    },
+    {
+      "key": "medicamentos",
+      "title": "Banco Solidario de Medicamentos",
+      "classification": "ordinance",
+      "date": "2026-06-24",
+      "status": "vetoed",
+      "source_dates": [
+        "2026-06-24",
+        "2026-07-29"
+      ]
+    },
+    {
+      "key": "acompanamiento",
+      "title": "Reconocimiento de una red de acompañamiento al embarazo vulnerable",
+      "classification": "declaration",
+      "date": "2026-06-24",
+      "status": "passed",
+      "source_dates": [
+        "2026-06-24"
+      ]
+    },
+    {
+      "key": "bandera",
+      "title": "Instalación de un mástil para izamiento permanente de la bandera",
+      "classification": "ordinance",
+      "date": "2026-07-01",
+      "status": "passed",
+      "source_dates": [
+        "2026-07-01"
+      ]
+    },
+    {
+      "key": "hogar-transito",
+      "title": "Pedido de un hogar de tránsito para la infancia",
+      "classification": "communication",
+      "date": "2026-07-01",
+      "status": "passed",
+      "source_dates": [
+        "2026-07-01"
+      ]
+    },
+    {
+      "key": "comercios-24h",
+      "title": "Regulación de comercios con actividad durante las 24 horas",
+      "classification": "ordinance",
+      "date": "2026-07-08",
+      "status": "in_committee",
+      "source_dates": [
+        "2026-07-08"
+      ]
+    },
+    {
+      "key": "ajedrez",
+      "title": "Interés municipal del torneo de ajedrez de la Escuela Isondú",
+      "classification": "declaration",
+      "date": "2026-07-08",
+      "status": "passed",
+      "source_dates": [
+        "2026-07-08"
+      ]
+    },
+    {
+      "key": "venta-bienes",
+      "title": "Venta de bienes muebles municipales mediante doble lectura",
+      "classification": "ordinance",
+      "date": "2026-08-05",
+      "status": "passed",
+      "source_dates": [
+        "2026-08-05"
+      ],
+      "readings": [
+        "2026-08-05"
+      ],
+      "stages": [
+        "second_reading"
+      ]
+    },
+    {
+      "key": "paye",
+      "title": "Interés municipal de la obra Payé de Gustavo Tschanz",
+      "classification": "declaration",
+      "date": "2026-08-05",
+      "status": "passed",
+      "source_dates": [
+        "2026-08-05"
+      ]
+    },
+    {
+      "key": "leasing",
+      "title": "Leasing municipal para incorporar vehículos y maquinaria",
+      "classification": "ordinance",
+      "date": "2026-08-12",
+      "status": "passed",
+      "source_dates": [
+        "2026-07-29",
+        "2026-08-12"
+      ],
+      "readings": [
+        "2026-07-29",
+        "2026-08-12"
+      ]
+    },
+    {
+      "key": "lazos",
+      "title": "Lazos que Cuidan: prevención del suicidio y salud mental",
+      "classification": "ordinance",
+      "date": "2026-08-19",
+      "status": "passed",
+      "source_dates": [
+        "2026-08-19"
+      ]
+    },
+    {
+      "key": "semillas",
+      "title": "Interés municipal del libro Semillas de Versos",
+      "classification": "declaration",
+      "date": "2026-08-19",
+      "status": "passed",
+      "source_dates": [
+        "2026-08-19"
+      ]
+    },
+    {
+      "key": "cuidados",
+      "title": "Municipio que Cuida: políticas públicas de cuidado",
+      "classification": "ordinance",
+      "date": "2026-08-26",
+      "status": "in_committee",
+      "source_dates": [
+        "2026-08-26"
+      ]
+    },
+    {
+      "key": "escuelas-cantan",
+      "title": "Interés municipal del concurso Las Escuelas Cantan",
+      "classification": "declaration",
+      "date": "2026-08-26",
+      "status": "passed",
+      "source_dates": [
+        "2026-08-26"
+      ]
+    },
+    {
+      "key": "mascotas",
+      "title": "Programa Comercio Amigable con las Mascotas",
+      "classification": "ordinance",
+      "date": "2026-08-26",
+      "status": "in_committee",
+      "source_dates": [
+        "2026-08-26"
+      ]
+    },
+    {
+      "key": "expo-carreras",
+      "title": "Expo Carreras: orientación sobre opciones de formación",
+      "classification": "ordinance",
+      "date": "2026-09-02",
+      "status": "passed",
+      "source_dates": [
+        "2026-09-02"
+      ]
+    },
+    {
+      "key": "congreso-historia",
+      "title": "Interés municipal de un congreso iberoamericano de historia",
+      "classification": "declaration",
+      "date": "2026-09-02",
+      "status": "passed",
+      "source_dates": [
+        "2026-09-02"
+      ]
+    },
+    {
+      "key": "protocolo-ninez",
+      "title": "Protocolo municipal para la protección integral de la infancia",
+      "classification": "communication",
+      "date": "2026-09-02",
+      "status": "in_committee",
+      "source_dates": [
+        "2026-09-02"
+      ]
+    },
+    {
+      "key": "reforma-carta",
+      "title": "Necesidad de reforma parcial de la Carta Orgánica Municipal",
+      "classification": "ordinance",
+      "date": "2026-09-23",
+      "status": "in_debate_general",
+      "source_dates": [
+        "2026-09-23"
+      ],
+      "readings": [
+        "2026-09-23"
+      ]
+    },
+    {
+      "key": "esi",
+      "title": "Programa municipal de educación sexual integral y prevención de violencias",
+      "classification": "ordinance",
+      "date": "2026-09-23",
+      "status": "passed",
+      "source_dates": [
+        "2026-09-23"
+      ]
+    },
+    {
+      "key": "adicciones",
+      "title": "Programa educativo de prevención de adicciones y ludopatía",
+      "classification": "ordinance",
+      "date": "2026-09-23",
+      "status": "passed",
+      "source_dates": [
+        "2026-09-23"
+      ]
+    },
+    {
+      "key": "maraton-rosa",
+      "title": "Interés municipal de la IV Maratón Rosa",
+      "classification": "declaration",
+      "date": "2026-09-23",
+      "status": "passed",
+      "source_dates": [
+        "2026-09-23"
+      ]
+    },
+    {
+      "key": "congreso-familia",
+      "title": "Interés municipal del IV Congreso de la Familia del Mercosur",
+      "classification": "declaration",
+      "date": "2026-09-23",
+      "status": "passed",
+      "source_dates": [
+        "2026-09-23"
+      ]
+    }
+  ]
+}
