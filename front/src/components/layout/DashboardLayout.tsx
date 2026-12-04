@@ -1,7 +1,9 @@
+import { Suspense } from 'react'
 import { useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '@/hooks'
 import { cn } from '@/lib/utils'
+import LoadingSpinner from '@/components/shared/LoadingSpinner'
 
 const sidebarItems = [
   { category: 'Principal', items: [
@@ -174,7 +176,9 @@ export default function DashboardLayout() {
         </header>
 
         <main className="flex-1 bg-gray-50/50 p-6">
-          <Outlet />
+          <Suspense fallback={<LoadingSpinner />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>
