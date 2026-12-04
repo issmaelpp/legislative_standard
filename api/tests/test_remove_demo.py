@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from sqlmodel import select
 
@@ -19,7 +19,8 @@ def test_removes_examples_and_preserves_documented_data_and_manual_edits(session
     session.add(User(id='test-user', email='legislador1@concejo.org', full_name='Carlos Diputado Gomez'))
     session.add(User(id='real-user', email='real@example.org', full_name='Usuario propio', is_superuser=True))
     session.flush()
-    session.add(Token(user_id='test-user', token='fake-refresh-token', expires_at=datetime.now()+timedelta(days=1)))
+    session.add(Token(user_id='test-user', token='fake-refresh-token',
+                      expires_at=datetime.now(timezone.utc) + timedelta(days=1)))
     session.add(Motion(id='real-motion', text='Proyecto ingresado por el usuario', classification='ordinance', organization_id='demo-org-concejo'))
     session.add(GeneratedDocument(id='derived-example', template_id='demo-template-ordinance', rendered_text='Documento generado desde una plantilla de ejemplo'))
     session.add(Minutes(id='real-minutes', event_id='orders-2026-ordinaria-29', text='Acta ingresada por el usuario'))

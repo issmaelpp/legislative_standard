@@ -1,5 +1,5 @@
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timezone
 
 import pytest
 from sqlmodel import select
@@ -35,7 +35,9 @@ def test_rerun_preserves_existing_data_and_adds_nothing(demo):
 def test_public_information_and_simulated_records_are_distinguished(demo):
     people = demo.exec(select(Person)).all()
     assert len(people) == 13
-    assert {person.name for person in people} == {item["name"] for item in load_catalog()["people"]}
+    assert {person.name for person in people} == {
+        item["name"].strip() for item in load_catalog()["people"]
+    }
     assert all(person.email is None and person.national_identity is None for person in people)
     assert all(person.sources[0]["url"] == load_catalog()["sources"]["institutional"]["url"] for person in people)
     sessions = demo.exec(select(Event)).all()
@@ -78,7 +80,10 @@ def test_note_timelines_and_template_rendering(demo):
         assert history[0].status == "received"
         assert history[-1].status == note.status
         assert history[0].changed_at == datetime.fromisoformat(note.received_at)
-        assert all(entry.changed_at <= datetime(2026, 10, 9) for entry in history)
+        assert all(
+            entry.changed_at <= datetime(2026, 10, 9, tzinfo=timezone.utc)
+            for entry in history
+        )
         assert note.citizen_phone is None and note.citizen_document is None
         if note.resolution_date:
             assert note.resolution_date >= note.received_at[:10]

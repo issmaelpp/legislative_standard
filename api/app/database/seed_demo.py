@@ -4,7 +4,7 @@ Ejecutar desde api/: python -m app.database.seed_demo
 El comando no incluye ejemplos, no descarga datos ni modifica registros existentes.
 """
 from collections import Counter
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import json
 
 from sqlmodel import Session, select
@@ -168,7 +168,7 @@ def seed_demo(session: Session, *, include_examples: bool = True) -> dict[str, i
     ]
     for index, (status, subject, history) in enumerate(note_specs, 1):
         note_id = f"demo-note-{index:02d}"
-        start = datetime(2026, 9, 1, 9)
+        start = datetime(2026, 9, 1, 9, tzinfo=timezone.utc)
         resolved = status in {"resolved", "derived_to_dem", "completed"}
         derived = status in {"derived_to_dem", "completed"}
         if status == "in_agenda":
