@@ -12,10 +12,7 @@ export function useEntitySearch(entityType: string) {
   const [search, setSearch] = useState('')
 
   useEffect(() => {
-    if (search.length < 1) {
-      setOptions([])
-      return
-    }
+    if (search.length < 1) return
 
     const timer = setTimeout(() => {
       setLoading(true)
@@ -42,6 +39,7 @@ export function useEntitySearch(entityType: string) {
 
   const searchOptions = useCallback((q: string) => {
     setSearch(q)
+    if (q.length < 1) setOptions([])
   }, [])
 
   return { options, loading, searchOptions }
