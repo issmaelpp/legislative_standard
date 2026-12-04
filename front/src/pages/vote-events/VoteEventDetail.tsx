@@ -5,16 +5,16 @@ import type { VoteEvent, Vote } from '@/types'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import ResolvedName from '@/components/shared/ResolvedName'
 import { RESULT_OPTIONS, VOTE_OPTION_OPTIONS, enumLabel } from '@/lib/options'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 export default function VoteEventDetail() {
   const { id } = useParams<{ id: string }>()
   const [event, setEvent] = useState<VoteEvent | null>(null)
   const [votes, setVotes] = useState<Vote[]>([])
-  const [loading, setLoading] = useState(true)
+  const { loading, markLoaded } = useRequestLoading(id ?? null)
 
   useEffect(() => {
     if (!id) return
-    setLoading(true)
     Promise.all([
       api.get<VoteEvent>(`/vote-events/${id}`),
       api.get<{ items?: Vote[] } | Vote[]>(`/vote-events/${id}/votes/`),
@@ -25,8 +25,8 @@ export default function VoteEventDetail() {
         else if (votesRes.data.items) setVotes(votesRes.data.items)
       })
       .catch(() => setEvent(null))
-      .finally(() => setLoading(false))
-  }, [id])
+      .finally(markLoaded)
+  }, [id, markLoaded])
 
   if (loading) return <LoadingSpinner />
 

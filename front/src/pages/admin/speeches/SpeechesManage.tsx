@@ -12,12 +12,12 @@ import Pagination from '@/components/shared/Pagination'
 import Field from '@/components/shared/Field'
 import RelatedEntitySelect from '@/components/shared/RelatedEntitySelect'
 import ResolvedName from '@/components/shared/ResolvedName'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 const DEFAULTS: SpeechFormValues = { text: '', event_id: '', speaker_id: '', role: '', attribution_text: '', audience_id: '', audio: '', video: '', title: '', type: '', position: undefined, date: '' }
 
 export default function SpeechesManage() {
   const [speeches, setSpeeches] = useState<Speech[]>([])
-  const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<Speech | null>(null)
   const [filterEvent, setFilterEvent] = useState('')
@@ -25,6 +25,7 @@ export default function SpeechesManage() {
   const [page, setPage] = useState(1)
   const [limit, setLimit] = useState(25)
   const [hasMore, setHasMore] = useState(true)
+  const { loading, markLoaded, markLoading } = useRequestLoading(JSON.stringify([filterEvent, filterSpeaker, page, limit]))
 
   const { control, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(speechSchema),
@@ -32,7 +33,6 @@ export default function SpeechesManage() {
   })
 
   const load = useCallback(async () => {
-    setLoading(true)
     try {
       const params: Record<string, string | number> = {
         offset: (page - 1) * limit,
@@ -48,10 +48,11 @@ export default function SpeechesManage() {
       setSpeeches([])
       setHasMore(false)
     } finally {
-      setLoading(false)
+      markLoaded()
     }
-  }, [filterEvent, filterSpeaker, page, limit])
+  }, [filterEvent, filterSpeaker, page, limit, markLoaded])
 
+  // eslint-disable-next-line react/set-state-in-effect -- state updates happen after the request settles.
   useEffect(() => { load() }, [load])
 
   function openCreate() {
@@ -88,7 +89,7 @@ export default function SpeechesManage() {
         await api.post('/speeches/', payload)
       }
       setShowForm(false)
-      setLoading(true)
+      markLoading()
       load()
       toast.success(editing ? 'Discurso actualizado' : 'Discurso creado')
     } catch (err: any) {

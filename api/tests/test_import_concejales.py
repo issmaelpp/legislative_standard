@@ -10,7 +10,7 @@ def test_json_profiles_and_committees_are_loaded_on_fresh_demo(session):
     seed_demo(session)
     session.commit()
     nunez = session.get(Person, "demo-person-nunez")
-    assert nunez.name == "Fernando Maximiliano Núñez"
+    assert nunez.name == "Núñez Fernando Maximiliano"
     assert nunez.honorific_prefix is None
     assert nunez.biography is None
     assert nunez.summary == "Vice Presidente 2º del Concejo Deliberante."
@@ -47,7 +47,7 @@ def test_explicit_import_updates_existing_demo_without_losing_other_fields(sessi
     session.commit()
     assert result["profiles_updated"] == 1
     assert result["memberships_removed"] == 1
-    assert person.name == "Fernando Maximiliano Núñez"
+    assert person.name == "Núñez Fernando Maximiliano"
     assert person.email == "contacto@example.org"
     assert member.organization_id == "demo-org-com-cultura"
     assert session.get(Person, "other-person").summary == "Conservar"

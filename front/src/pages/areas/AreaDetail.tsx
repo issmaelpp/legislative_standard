@@ -5,21 +5,21 @@ import type { Area } from '@/types'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import ResolvedName from '@/components/shared/ResolvedName'
 import { AREA_CLASSIFICATION_OPTIONS, enumLabel } from '@/lib/options'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 export default function AreaDetail() {
   const { id } = useParams<{ id: string }>()
   const [area, setArea] = useState<Area | null>(null)
-  const [loading, setLoading] = useState(true)
+  const { loading, markLoaded } = useRequestLoading(id ?? null)
 
   useEffect(() => {
     if (!id) return
-    setLoading(true)
     api
       .get<Area>(`/areas/${id}`)
       .then((res) => setArea(res.data))
       .catch(() => setArea(null))
-      .finally(() => setLoading(false))
-  }, [id])
+      .finally(markLoaded)
+  }, [id, markLoaded])
 
   if (loading) return <LoadingSpinner />
 

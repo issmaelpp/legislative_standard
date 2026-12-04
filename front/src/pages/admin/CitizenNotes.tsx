@@ -5,6 +5,7 @@ import type { CitizenNote } from '@/types'
 import { CITIZEN_NOTE_STATUS_OPTIONS } from '@/lib/options'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import EmptyState from '@/components/shared/EmptyState'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 function statusColor(status: string): string {
   switch (status) {
@@ -25,14 +26,13 @@ function statusLabel(status: string): string {
 
 export default function CitizenNotes() {
   const [notes, setNotes] = useState<CitizenNote[]>([])
-  const [loading, setLoading] = useState(true)
   const [filterStatus, setFilterStatus] = useState('')
   const [filterTracking, setFilterTracking] = useState('')
   const [filterName, setFilterName] = useState('')
   const [filterUrgent, setFilterUrgent] = useState(false)
+  const { loading, markLoaded } = useRequestLoading(JSON.stringify([filterStatus, filterTracking, filterName, filterUrgent]))
 
   const load = useCallback(async () => {
-    setLoading(true)
     try {
       const params: Record<string, string | number | boolean> = { limit: 100 }
       if (filterStatus) params.status = filterStatus
@@ -42,9 +42,10 @@ export default function CitizenNotes() {
       const res = await api.get<{ items?: CitizenNote[] }>('/notas/', { params })
       setNotes(res.data.items || (Array.isArray(res.data) ? res.data : []))
     } catch { setNotes([]) }
-    finally { setLoading(false) }
-  }, [filterStatus, filterTracking, filterName, filterUrgent])
+    finally { markLoaded() }
+  }, [filterStatus, filterTracking, filterName, filterUrgent, markLoaded])
 
+  // eslint-disable-next-line react/set-state-in-effect -- state updates happen after the request settles.
   useEffect(() => { load() }, [load])
 
   if (loading) return <LoadingSpinner />

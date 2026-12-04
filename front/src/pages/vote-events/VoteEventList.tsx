@@ -5,6 +5,7 @@ import type { VoteEvent } from '@/types'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import EmptyState from '@/components/shared/EmptyState'
 import { RESULT_OPTIONS, VOTE_EVENT_CLASSIFICATION_OPTIONS, enumLabel } from '@/lib/options'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 const CLASSIFICATION_OPTIONS = [
   { value: '', label: 'Todas las clases' },
@@ -13,12 +14,11 @@ const CLASSIFICATION_OPTIONS = [
 
 export default function VoteEventList() {
   const [events, setEvents] = useState<VoteEvent[]>([])
-  const [loading, setLoading] = useState(true)
   const [classification, setClassification] = useState('')
   const [result, setResult] = useState('')
+  const { loading, markLoaded } = useRequestLoading(JSON.stringify([classification, result]))
 
   useEffect(() => {
-    setLoading(true)
     const params: Record<string, string | number> = { limit: 100 }
     if (classification) params.classification = classification
     if (result) params.result = result
@@ -30,8 +30,8 @@ export default function VoteEventList() {
         else if (res.data.items) setEvents(res.data.items)
       })
       .catch(() => setEvents([]))
-      .finally(() => setLoading(false))
-  }, [classification, result])
+      .finally(markLoaded)
+  }, [classification, result, markLoaded])
 
   return (
     <div className="space-y-6">

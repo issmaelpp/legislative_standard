@@ -2,14 +2,14 @@ from __future__ import annotations
 from sqlmodel import SQLModel, Field
 from typing import Optional
 from datetime import datetime
-from app.models.mixins import TimestampsMixin
+from app.models.mixins import TimestampsMixin, _utcnow
 from app.models.enums import CitizenNoteStatus
 
 
 class CitizenNoteStatusHistoryBase(SQLModel):
     note_id: str = Field(min_length=1, max_length=100)
     status: CitizenNoteStatus
-    changed_at: datetime = Field(default_factory=datetime.now)
+    changed_at: datetime = Field(default_factory=_utcnow)
     changed_by_id: Optional[str] = Field(default=None, max_length=100)
     comment: Optional[str] = Field(default=None, max_length=500)
 

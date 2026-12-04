@@ -6,17 +6,17 @@ import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import EmptyState from '@/components/shared/EmptyState'
 import PersonPhoto from '@/components/shared/PersonPhoto'
 import { GENDER_OPTIONS, enumLabel } from '@/lib/options'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 export default function PeopleList() {
   const [people, setPeople] = useState<Person[]>([])
-  const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [offset, setOffset] = useState(0)
   const [total, setTotal] = useState(0)
   const limit = 20
+  const { loading, markLoaded } = useRequestLoading(JSON.stringify([search, offset, limit]))
 
   useEffect(() => {
-    setLoading(true)
     const params: Record<string, string | number> = { offset, limit }
     if (search) params.name = search
 
@@ -32,8 +32,8 @@ export default function PeopleList() {
         }
       })
       .catch(() => setPeople([]))
-      .finally(() => setLoading(false))
-  }, [search, offset])
+      .finally(markLoaded)
+  }, [search, offset, limit, markLoaded])
 
   return (
     <div className="space-y-6">

@@ -11,6 +11,7 @@ import EmptyState from '@/components/shared/EmptyState'
 import Field from '@/components/shared/Field'
 import ImageUpload from '@/components/shared/ImageUpload'
 import RelatedEntitySelect from '@/components/shared/RelatedEntitySelect'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 const DEFAULTS: OrganizationFormValues = {
   name: '', classification: '', parent_id: '', area_id: '', founding_date: '',
@@ -19,11 +20,11 @@ const DEFAULTS: OrganizationFormValues = {
 
 export default function OrganizationsManage() {
   const [orgs, setOrgs] = useState<Organization[]>([])
-  const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<Organization | null>(null)
   const [searchName, setSearchName] = useState('')
   const [filterClassification, setFilterClassification] = useState('')
+  const { loading, markLoaded } = useRequestLoading(JSON.stringify([searchName, filterClassification]))
 
   const { control, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(organizationSchema),
@@ -31,7 +32,6 @@ export default function OrganizationsManage() {
   })
 
   const load = useCallback(async () => {
-    setLoading(true)
     try {
       const params: Record<string, string | number> = { limit: 100 }
       if (searchName) params.name = searchName
@@ -39,9 +39,10 @@ export default function OrganizationsManage() {
       const res = await api.get<{ items?: Organization[] }>('/organizations/', { params })
       setOrgs(res.data.items || (Array.isArray(res.data) ? res.data : []))
     } catch { setOrgs([]) }
-    finally { setLoading(false) }
-  }, [searchName, filterClassification])
+    finally { markLoaded() }
+  }, [filterClassification, markLoaded, searchName])
 
+  // eslint-disable-next-line react/set-state-in-effect -- state updates happen after the request settles.
   useEffect(() => { load() }, [load])
 
   function openCreate() { reset(DEFAULTS); setEditing(null); setShowForm(true) }
@@ -57,7 +58,7 @@ export default function OrganizationsManage() {
   }
 
   async function onSubmit(values: OrganizationFormValues) {
-    const payload = Object.fromEntries(Object.entries(values).filter(([_, v]) => v !== '' && v !== undefined && v !== null))
+    const payload = Object.fromEntries(Object.entries(values).filter(([, v]) => v !== '' && v !== undefined && v !== null))
     try {
       if (editing) await api.put(`/organizations/${editing.id}`, payload)
       else await api.post('/organizations/', payload)

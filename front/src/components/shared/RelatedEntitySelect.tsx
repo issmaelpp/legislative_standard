@@ -26,10 +26,7 @@ export default function RelatedEntitySelect({
   const { options, loading, searchOptions } = useEntitySearch(entityType)
   const cache = useRef(new Map<string, string>())
 
-  const [inputValue, setInputValue] = useState(() => {
-    if (!value) return ''
-    return cache.current.get(value) || ''
-  })
+  const [inputValue, setInputValue] = useState('')
 
   useEffect(() => {
     if (value) {

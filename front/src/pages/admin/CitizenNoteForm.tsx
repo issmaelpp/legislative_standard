@@ -70,7 +70,7 @@ export default function CitizenNoteForm() {
   const onSubmit = async (values: FormValues) => {
     setLoading(true)
     const payload = Object.fromEntries(
-      Object.entries(values).filter(([_, v]) => v !== '' && v !== undefined && v !== null)
+      Object.entries(values).filter(([, v]) => v !== '' && v !== undefined && v !== null)
     )
     try {
       if (id) {

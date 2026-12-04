@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import api from '../lib/api';
+import { useRequestLoading } from './useRequestLoading';
 
 interface UseSlugResult<T> {
   data: T | null;
@@ -8,34 +9,32 @@ interface UseSlugResult<T> {
 }
 
 export function useSlug<T>(endpoint: string, slug: string | undefined): UseSlugResult<T> {
-  const [data, setData] = useState<T | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const requestKey = slug ? `${endpoint}:${slug}` : null;
+  const { loading, markLoaded } = useRequestLoading(requestKey);
+  const [result, setResult] = useState<{ key: string; data: T | null; error: string | null } | null>(null);
 
   useEffect(() => {
-    if (!slug) {
-      setLoading(false);
-      setError('No slug provided');
-      return;
-    }
+    if (!slug || !requestKey) return;
 
     let cancelled = false;
 
     const fetchData = async () => {
-      setLoading(true);
-      setError(null);
       try {
         const response = await api.get<T>(`/${endpoint}/by-slug/${slug}`);
         if (!cancelled) {
-          setData(response.data);
+          setResult({ key: requestKey, data: response.data, error: null });
         }
       } catch (err: any) {
         if (!cancelled) {
-          setError(err?.response?.data?.detail || 'Error al cargar los datos');
+          setResult({
+            key: requestKey,
+            data: null,
+            error: err?.response?.data?.detail || 'Error al cargar los datos',
+          });
         }
       } finally {
         if (!cancelled) {
-          setLoading(false);
+          markLoaded();
         }
       }
     };
@@ -45,7 +44,12 @@ export function useSlug<T>(endpoint: string, slug: string | undefined): UseSlugR
     return () => {
       cancelled = true;
     };
-  }, [endpoint, slug]);
+  }, [endpoint, markLoaded, requestKey, slug]);
 
-  return { data, loading, error };
+  const currentResult = result?.key === requestKey ? result : null;
+  return {
+    data: currentResult?.data ?? null,
+    loading,
+    error: slug ? currentResult?.error ?? null : 'No slug provided',
+  };
 }

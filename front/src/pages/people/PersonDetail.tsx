@@ -6,16 +6,16 @@ import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import ResolvedName from '@/components/shared/ResolvedName'
 import PersonPhoto from '@/components/shared/PersonPhoto'
 import { GENDER_OPTIONS, CONTACT_TYPE_OPTIONS, ROLE_OPTIONS, enumLabel } from '@/lib/options'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 export default function PersonDetail() {
   const { id } = useParams<{ id: string }>()
   const [person, setPerson] = useState<Person | null>(null)
   const [memberships, setMemberships] = useState<Membership[]>([])
-  const [loading, setLoading] = useState(true)
+  const { loading, markLoaded } = useRequestLoading(id ?? null)
 
   useEffect(() => {
     if (!id) return
-    setLoading(true)
     Promise.all([
       api.get<Person>(`/people/${id}`),
       api.get<{ items?: Membership[] } | Membership[]>('/memberships/', { params: { person_id: id } }),
@@ -26,8 +26,8 @@ export default function PersonDetail() {
         else if (memRes.data.items) setMemberships(memRes.data.items)
       })
       .catch(() => setPerson(null))
-      .finally(() => setLoading(false))
-  }, [id])
+      .finally(markLoaded)
+  }, [id, markLoaded])
 
   if (loading) return <LoadingSpinner />
 

@@ -6,6 +6,7 @@ import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import EmptyState from '@/components/shared/EmptyState'
 import { EVENT_CLASSIFICATION_OPTIONS, EVENT_STATUS_OPTIONS, enumLabel } from '@/lib/options'
 import type { Event } from '@/types'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 function getClassificationBadge(classification: string | null | undefined) {
   const map: Record<string, string> = {
@@ -35,12 +36,11 @@ function getStatusBadge(status: string | null | undefined) {
 
 export default function SessionList() {
   const [sessions, setSessions] = useState<Event[]>([])
-  const [loading, setLoading] = useState(true)
   const [classification, setClassification] = useState('')
   const [status, setStatus] = useState('')
+  const { loading, markLoaded } = useRequestLoading(JSON.stringify([classification, status]))
 
   useEffect(() => {
-    setLoading(true)
     const params: Record<string, string | number> = { limit: 100 }
     if (classification) params.classification = classification
     if (status) params.status = status
@@ -60,8 +60,8 @@ export default function SessionList() {
         )
       })
       .catch(() => setSessions([]))
-      .finally(() => setLoading(false))
-  }, [classification, status])
+      .finally(markLoaded)
+  }, [classification, status, markLoaded])
 
   return (
     <div className="space-y-6">

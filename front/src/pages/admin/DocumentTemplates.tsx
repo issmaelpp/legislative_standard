@@ -6,6 +6,7 @@ import type { DocumentTemplate } from '@/types'
 import { DOCUMENT_TEMPLATE_TYPE_OPTIONS } from '@/lib/options'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import EmptyState from '@/components/shared/EmptyState'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 function typeLabel(type: string): string {
   const opt = DOCUMENT_TEMPLATE_TYPE_OPTIONS.find(o => o.value === type)
@@ -25,12 +26,11 @@ function typeColor(type: string): string {
 
 export default function DocumentTemplates() {
   const [templates, setTemplates] = useState<DocumentTemplate[]>([])
-  const [loading, setLoading] = useState(true)
   const [filterType, setFilterType] = useState('')
   const [filterActive, setFilterActive] = useState(true)
+  const { loading, markLoaded } = useRequestLoading(JSON.stringify([filterType, filterActive]))
 
   const load = useCallback(async () => {
-    setLoading(true)
     try {
       const params: Record<string, string | number | boolean> = { limit: 100 }
       if (filterType) params.template_type = filterType
@@ -38,9 +38,10 @@ export default function DocumentTemplates() {
       const res = await api.get<{ items?: DocumentTemplate[] }>('/templates/', { params })
       setTemplates(res.data.items || (Array.isArray(res.data) ? res.data : []))
     } catch { setTemplates([]) }
-    finally { setLoading(false) }
-  }, [filterType, filterActive])
+    finally { markLoaded() }
+  }, [filterType, filterActive, markLoaded])
 
+  // eslint-disable-next-line react/set-state-in-effect -- state updates happen after the request settles.
   useEffect(() => { load() }, [load])
 
   async function handleDeactivate(template: DocumentTemplate) {

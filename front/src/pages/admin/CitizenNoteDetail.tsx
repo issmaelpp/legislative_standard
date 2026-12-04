@@ -6,6 +6,7 @@ import type { CitizenNote, GeneratedDocument } from '@/types'
 import { CITIZEN_NOTE_STATUS_OPTIONS } from '@/lib/options'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import ResolvedName from '@/components/shared/ResolvedName'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 function statusColor(status: string): string {
   switch (status) {
@@ -27,17 +28,16 @@ function statusLabel(status: string): string {
 export default function CitizenNoteDetail() {
   const { id } = useParams<{ id: string }>()
   const [note, setNote] = useState<CitizenNote | null>(null)
-  const [loading, setLoading] = useState(true)
+  const { loading, markLoaded } = useRequestLoading(id ?? null)
   const [generatedDocs, setGeneratedDocs] = useState<GeneratedDocument[]>([])
 
   useEffect(() => {
     if (!id) return
-    setLoading(true)
     api.get<CitizenNote>(`/notas/${id}`)
       .then((res) => setNote(res.data))
       .catch(() => { toast.error('Nota no encontrada'); setNote(null) })
-      .finally(() => setLoading(false))
-  }, [id])
+      .finally(markLoaded)
+  }, [id, markLoaded])
 
   useEffect(() => {
     if (!id) return

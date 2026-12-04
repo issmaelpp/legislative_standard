@@ -1,3 +1,4 @@
+import { lazy } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-dom'
 import { Toaster } from 'sonner'
 import { AuthProvider } from '@/hooks'
@@ -6,53 +7,54 @@ import DashboardLayout from '@/components/layout/DashboardLayout'
 import ProtectedRoute from '@/components/ProtectedRoute'
 import AdminRoute from '@/components/AdminRoute'
 import ErrorBoundary from '@/components/shared/ErrorBoundary'
-import HomePage from '@/pages/Home'
-import LoginPage from '@/pages/Login'
-import RegisterPage from '@/pages/Register'
 import NotFound from '@/pages/NotFound'
-import PeopleList from '@/pages/people/PeopleList'
-import PersonDetail from '@/pages/people/PersonDetail'
-import OrganizationList from '@/pages/organizations/OrganizationList'
-import OrganizationDetail from '@/pages/organizations/OrganizationDetail'
-import VoteEventList from '@/pages/vote-events/VoteEventList'
-import VoteEventDetail from '@/pages/vote-events/VoteEventDetail'
-import MotionList from '@/pages/motions/MotionList'
-import MotionDetail from '@/pages/motions/MotionDetail'
-import SessionList from '@/pages/sessions/SessionList'
-import SessionDetail from '@/pages/sessions/SessionDetail'
-import AreaList from '@/pages/areas/AreaList'
-import AreaDetail from '@/pages/areas/AreaDetail'
-import PostList from '@/pages/posts/PostList'
-import PostDetail from '@/pages/posts/PostDetail'
-import OrdinanceSearch from '@/pages/ordinances/OrdinanceSearch'
-import CouncilMemberList from '@/pages/council-members/CouncilMemberList'
-import CouncilMemberDetail from '@/pages/council-members/CouncilMemberDetail'
-import Dashboard from '@/pages/admin/Dashboard'
-import AdminUsers from '@/pages/admin/Users'
-import PeopleManage from '@/pages/admin/people/PeopleManage'
-import OrganizationsManage from '@/pages/admin/organizations/OrganizationsManage'
-import MotionsManage from '@/pages/admin/motions/MotionsManage'
-import EventsManage from '@/pages/admin/events/EventsManage'
-import VoteEventsManage from '@/pages/admin/vote-events/VoteEventsManage'
-import AreasManage from '@/pages/admin/areas/AreasManage'
-import PostsManage from '@/pages/admin/posts/PostsManage'
-import MembershipsManage from '@/pages/admin/memberships/MembershipsManage'
-import SpeechesManage from '@/pages/admin/speeches/SpeechesManage'
-import LegislativeStages from './pages/admin/LegislativeStages'
-import CommitteeReports from './pages/admin/CommitteeReports'
-import AgendaItems from './pages/admin/AgendaItems'
-import Attendance from './pages/admin/Attendance'
-import Minutes from './pages/admin/Minutes'
-import CitizenNotes from '@/pages/admin/CitizenNotes'
-import CitizenNoteForm from '@/pages/admin/CitizenNoteForm'
-import CitizenNoteDetail from '@/pages/admin/CitizenNoteDetail'
-import DocumentTemplates from '@/pages/admin/DocumentTemplates'
-import DocumentTemplateForm from '@/pages/admin/DocumentTemplateForm'
-import DocumentTemplateDetail from '@/pages/admin/DocumentTemplateDetail'
-import Communications from '@/pages/admin/Communications'
-import NoteTracking from '@/pages/notas/NoteTracking'
-import NoteTrackingResult from '@/pages/notas/NoteTrackingResult'
-import OpenData from '@/pages/open-data/OpenData'
+
+const HomePage = lazy(() => import('@/pages/Home'))
+const LoginPage = lazy(() => import('@/pages/Login'))
+const RegisterPage = lazy(() => import('@/pages/Register'))
+const PeopleList = lazy(() => import('@/pages/people/PeopleList'))
+const PersonDetail = lazy(() => import('@/pages/people/PersonDetail'))
+const OrganizationList = lazy(() => import('@/pages/organizations/OrganizationList'))
+const OrganizationDetail = lazy(() => import('@/pages/organizations/OrganizationDetail'))
+const VoteEventList = lazy(() => import('@/pages/vote-events/VoteEventList'))
+const VoteEventDetail = lazy(() => import('@/pages/vote-events/VoteEventDetail'))
+const MotionList = lazy(() => import('@/pages/motions/MotionList'))
+const MotionDetail = lazy(() => import('@/pages/motions/MotionDetail'))
+const SessionList = lazy(() => import('@/pages/sessions/SessionList'))
+const SessionDetail = lazy(() => import('@/pages/sessions/SessionDetail'))
+const AreaList = lazy(() => import('@/pages/areas/AreaList'))
+const AreaDetail = lazy(() => import('@/pages/areas/AreaDetail'))
+const PostList = lazy(() => import('@/pages/posts/PostList'))
+const PostDetail = lazy(() => import('@/pages/posts/PostDetail'))
+const OrdinanceSearch = lazy(() => import('@/pages/ordinances/OrdinanceSearch'))
+const CouncilMemberList = lazy(() => import('@/pages/council-members/CouncilMemberList'))
+const CouncilMemberDetail = lazy(() => import('@/pages/council-members/CouncilMemberDetail'))
+const Dashboard = lazy(() => import('@/pages/admin/Dashboard'))
+const AdminUsers = lazy(() => import('@/pages/admin/Users'))
+const PeopleManage = lazy(() => import('@/pages/admin/people/PeopleManage'))
+const OrganizationsManage = lazy(() => import('@/pages/admin/organizations/OrganizationsManage'))
+const MotionsManage = lazy(() => import('@/pages/admin/motions/MotionsManage'))
+const EventsManage = lazy(() => import('@/pages/admin/events/EventsManage'))
+const VoteEventsManage = lazy(() => import('@/pages/admin/vote-events/VoteEventsManage'))
+const AreasManage = lazy(() => import('@/pages/admin/areas/AreasManage'))
+const PostsManage = lazy(() => import('@/pages/admin/posts/PostsManage'))
+const MembershipsManage = lazy(() => import('@/pages/admin/memberships/MembershipsManage'))
+const SpeechesManage = lazy(() => import('@/pages/admin/speeches/SpeechesManage'))
+const LegislativeStages = lazy(() => import('@/pages/admin/LegislativeStages'))
+const CommitteeReports = lazy(() => import('@/pages/admin/CommitteeReports'))
+const AgendaItems = lazy(() => import('@/pages/admin/AgendaItems'))
+const Attendance = lazy(() => import('@/pages/admin/Attendance'))
+const Minutes = lazy(() => import('@/pages/admin/Minutes'))
+const CitizenNotes = lazy(() => import('@/pages/admin/CitizenNotes'))
+const CitizenNoteForm = lazy(() => import('@/pages/admin/CitizenNoteForm'))
+const CitizenNoteDetail = lazy(() => import('@/pages/admin/CitizenNoteDetail'))
+const DocumentTemplates = lazy(() => import('@/pages/admin/DocumentTemplates'))
+const DocumentTemplateForm = lazy(() => import('@/pages/admin/DocumentTemplateForm'))
+const DocumentTemplateDetail = lazy(() => import('@/pages/admin/DocumentTemplateDetail'))
+const Communications = lazy(() => import('@/pages/admin/Communications'))
+const NoteTracking = lazy(() => import('@/pages/notas/NoteTracking'))
+const NoteTrackingResult = lazy(() => import('@/pages/notas/NoteTrackingResult'))
+const OpenData = lazy(() => import('@/pages/open-data/OpenData'))
 
 function RedirectTo({ to }: { to: string }) {
   const { id } = useParams<{ id?: string }>()

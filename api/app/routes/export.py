@@ -135,7 +135,7 @@ def _note_row(n: CitizenNote) -> dict:
 def export_collection(
     collection: str,
     request: object = None,
-    format: str = Query("csv", regex="^(csv|json)$"),
+    format: str = Query("csv", pattern="^(csv|json)$"),
     year: Optional[int] = None,
     session: Session = Depends(get_session),
 ):

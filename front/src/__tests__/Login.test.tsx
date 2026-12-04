@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { AuthProvider } from '@/hooks/useAuth'
+import { useAuth } from '@/hooks/useAuthContext'
 import Login from '@/pages/Login'
 import * as authApi from '@/lib/auth'
 
@@ -14,25 +15,39 @@ vi.mock('@/lib/auth', () => ({
   logout: vi.fn(),
 }))
 
+function AuthLoadingStatus() {
+  const { isLoading } = useAuth()
+  return <span data-testid="auth-loading">{isLoading ? 'loading' : 'ready'}</span>
+}
+
 function renderWithProviders(ui: React.ReactElement) {
   return render(
     <MemoryRouter>
       <AuthProvider>
+        <AuthLoadingStatus />
         {ui}
       </AuthProvider>
     </MemoryRouter>
   )
 }
 
+async function waitForAuthReady() {
+  await waitFor(() => {
+    expect(screen.getByTestId('auth-loading')).toHaveTextContent('ready')
+  })
+}
+
 describe('Login page', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.mocked(authApi.getCurrentUser).mockRejectedValue(new Error('Not authenticated'))
   })
 
-  it('renders login form', () => {
+  it('renders login form', async () => {
     renderWithProviders(<Login />)
     expect(screen.getByLabelText(/email/i)).toBeInTheDocument()
     expect(screen.getByLabelText(/contrasena/i)).toBeInTheDocument()
+    await waitForAuthReady()
   })
 
   it('calls login on form submit', async () => {
@@ -49,6 +64,7 @@ describe('Login page', () => {
     })
 
     renderWithProviders(<Login />)
+    await waitForAuthReady()
 
     await user.type(screen.getByLabelText(/email/i), 'test@test.com')
     await user.type(screen.getByLabelText(/contrasena/i), 'TestPass1')
@@ -66,12 +82,25 @@ describe('Login page', () => {
 describe('useAuth hook', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.mocked(authApi.getCurrentUser).mockRejectedValue(new Error('Not authenticated'))
   })
 
-  it('starts with loading state', () => {
-    vi.mocked(authApi.getCurrentUser).mockRejectedValue(new Error('Not authenticated'))
+  it('starts with loading state', async () => {
+    let rejectCurrentUser!: (error: Error) => void
+    const currentUserRequest = new Promise<never>((_, reject) => {
+      rejectCurrentUser = reject
+    })
+    vi.mocked(authApi.getCurrentUser).mockReturnValue(currentUserRequest)
+
     renderWithProviders(<div data-testid="child" />)
     expect(screen.getByTestId('child')).toBeInTheDocument()
+    expect(screen.getByTestId('auth-loading')).toHaveTextContent('loading')
+
+    await act(async () => {
+      rejectCurrentUser(new Error('Not authenticated'))
+      await currentUserRequest.catch(() => undefined)
+    })
+    expect(screen.getByTestId('auth-loading')).toHaveTextContent('ready')
   })
 
   it('fetches user on mount when authenticated', async () => {
@@ -89,5 +118,6 @@ describe('useAuth hook', () => {
     await waitFor(() => {
       expect(authApi.getCurrentUser).toHaveBeenCalled()
     })
+    await waitForAuthReady()
   })
 })

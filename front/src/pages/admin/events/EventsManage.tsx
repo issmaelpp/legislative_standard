@@ -11,6 +11,7 @@ import EmptyState from '@/components/shared/EmptyState'
 import Field from '@/components/shared/Field'
 import RelatedEntitySelect from '@/components/shared/RelatedEntitySelect'
 import ResolvedName from '@/components/shared/ResolvedName'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 const DEFAULTS: EventFormValues = {
   name: '', classification: '', status: '', location: '', start_date: '', end_date: '',
@@ -19,12 +20,12 @@ const DEFAULTS: EventFormValues = {
 
 export default function EventsManage() {
   const [events, setEvents] = useState<Event[]>([])
-  const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<Event | null>(null)
   const [filterOrg, setFilterOrg] = useState('')
   const [filterClassification, setFilterClassification] = useState('')
   const [filterStatus, setFilterStatus] = useState('')
+  const { loading, markLoaded } = useRequestLoading(JSON.stringify([filterOrg, filterClassification, filterStatus]))
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
   const [activeTab, setActiveTab] = useState(0)
   const [agendaItems, setAgendaItems] = useState<any[]>([])
@@ -39,7 +40,6 @@ export default function EventsManage() {
   })
 
   const load = useCallback(async () => {
-    setLoading(true)
     try {
       const params: Record<string, string | number> = { limit: 100 }
       if (filterOrg) params.organization_id = filterOrg
@@ -48,9 +48,10 @@ export default function EventsManage() {
       const res = await api.get<{ items?: Event[] }>('/events/', { params })
       setEvents(res.data.items || (Array.isArray(res.data) ? res.data : []))
     } catch { setEvents([]) }
-    finally { setLoading(false) }
-  }, [filterOrg, filterClassification, filterStatus])
+    finally { markLoaded() }
+  }, [filterOrg, filterClassification, filterStatus, markLoaded])
 
+  // eslint-disable-next-line react/set-state-in-effect -- state updates happen after the request settles.
   useEffect(() => { load() }, [load])
 
   useEffect(() => {
@@ -96,7 +97,7 @@ export default function EventsManage() {
   }
 
   async function onSubmit(values: EventFormValues) {
-    const payload = Object.fromEntries(Object.entries(values).filter(([_, v]) => v !== '' && v !== undefined && v !== null))
+    const payload = Object.fromEntries(Object.entries(values).filter(([, v]) => v !== '' && v !== undefined && v !== null))
     try {
       if (editing) await api.put(`/events/${editing.id}`, payload)
       else await api.post('/events/', payload)
