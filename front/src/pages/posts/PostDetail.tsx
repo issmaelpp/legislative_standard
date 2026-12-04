@@ -5,21 +5,21 @@ import type { Post } from '@/types'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import ResolvedName from '@/components/shared/ResolvedName'
 import { ROLE_OPTIONS, CONTACT_TYPE_OPTIONS, enumLabel } from '@/lib/options'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 export default function PostDetail() {
   const { id } = useParams<{ id: string }>()
   const [post, setPost] = useState<Post | null>(null)
-  const [loading, setLoading] = useState(true)
+  const { loading, markLoaded } = useRequestLoading(id ?? null)
 
   useEffect(() => {
     if (!id) return
-    setLoading(true)
     api
       .get<Post>(`/posts/${id}`)
       .then((res) => setPost(res.data))
       .catch(() => setPost(null))
-      .finally(() => setLoading(false))
-  }, [id])
+      .finally(markLoaded)
+  }, [id, markLoaded])
 
   if (loading) return <LoadingSpinner />
 

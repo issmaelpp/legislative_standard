@@ -12,12 +12,12 @@ import Pagination from '@/components/shared/Pagination'
 import Field from '@/components/shared/Field'
 import RelatedEntitySelect from '@/components/shared/RelatedEntitySelect'
 import ResolvedName from '@/components/shared/ResolvedName'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 const DEFAULTS: MembershipFormValues = { person_id: '', organization_id: '', label: '', role: '', post_id: '', on_behalf_of_id: '', area_id: '', start_date: '', end_date: '' }
 
 export default function MembershipsManage() {
   const [memberships, setMemberships] = useState<Membership[]>([])
-  const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<Membership | null>(null)
   const [filterPerson, setFilterPerson] = useState('')
@@ -25,6 +25,7 @@ export default function MembershipsManage() {
   const [page, setPage] = useState(1)
   const [limit, setLimit] = useState(25)
   const [hasMore, setHasMore] = useState(true)
+  const { loading, markLoaded, markLoading } = useRequestLoading(JSON.stringify([filterPerson, filterOrg, page, limit]))
 
   const { control, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(membershipSchema),
@@ -32,7 +33,6 @@ export default function MembershipsManage() {
   })
 
   const load = useCallback(async () => {
-    setLoading(true)
     try {
       const params: Record<string, string | number> = {
         offset: (page - 1) * limit,
@@ -48,10 +48,11 @@ export default function MembershipsManage() {
       setMemberships([])
       setHasMore(false)
     } finally {
-      setLoading(false)
+      markLoaded()
     }
-  }, [filterPerson, filterOrg, page, limit])
+  }, [filterPerson, filterOrg, page, limit, markLoaded])
 
+  // eslint-disable-next-line react/set-state-in-effect -- state updates happen after the request settles.
   useEffect(() => { load() }, [load])
 
   function openCreate() {
@@ -85,7 +86,7 @@ export default function MembershipsManage() {
         await api.post('/memberships/', payload)
       }
       setShowForm(false)
-      setLoading(true)
+      markLoading()
       load()
       toast.success(editing ? 'Membresia actualizada' : 'Membresia creada')
     } catch (err: any) {

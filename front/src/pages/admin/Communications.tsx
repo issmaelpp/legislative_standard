@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import api from '@/lib/api'
 import type { OfficialCommunication } from '@/types'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import EmptyState from '@/components/shared/EmptyState'
 import ResolvedName from '@/components/shared/ResolvedName'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 const TYPE_LABELS: Record<string, string> = {
   ordinance_transmission: 'Transmision de Ordenanza',
@@ -27,23 +28,23 @@ const STATUS_COLORS: Record<string, string> = {
 
 export default function Communications() {
   const [items, setItems] = useState<OfficialCommunication[]>([])
-  const [loading, setLoading] = useState(true)
   const [filterStatus, setFilterStatus] = useState('')
   const [filterType, setFilterType] = useState('')
   const [detail, setDetail] = useState<OfficialCommunication | null>(null)
+  const { loading, markLoaded } = useRequestLoading(JSON.stringify([filterStatus, filterType]))
 
-  async function load() {
-    setLoading(true)
+  const load = useCallback(async () => {
     try {
       const params: Record<string, string | number> = { limit: 100 }
       if (filterStatus) params.status = filterStatus
       if (filterType) params.comm_type = filterType
       const res = await api.get<OfficialCommunication[]>('/communications/', { params })
       setItems(Array.isArray(res.data) ? res.data : [])
-    } catch { setItems([]) } finally { setLoading(false) }
-  }
+    } catch { setItems([]) } finally { markLoaded() }
+  }, [filterStatus, filterType, markLoaded])
 
-  useEffect(() => { load() }, [filterStatus, filterType])
+  // eslint-disable-next-line react/set-state-in-effect -- state updates happen after the request settles.
+  useEffect(() => { load() }, [load])
 
   async function handleMarkSent(id: string) {
     try {

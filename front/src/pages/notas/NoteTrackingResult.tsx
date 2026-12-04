@@ -4,6 +4,7 @@ import api from '@/lib/api'
 import type { CitizenNoteTrackingRead } from '@/types'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import { CITIZEN_NOTE_STATUS_OPTIONS, enumLabel } from '@/lib/options'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 function statusInfo(status: string) {
   switch (status) {
@@ -29,20 +30,19 @@ function statusInfo(status: string) {
 export default function NoteTrackingResult() {
   const { tracking } = useParams<{ tracking: string }>()
   const [note, setNote] = useState<CitizenNoteTrackingRead | null>(null)
-  const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const { loading, markLoaded } = useRequestLoading(tracking ?? null)
 
   useEffect(() => {
     if (!tracking) return
-    setLoading(true)
     api.get<CitizenNoteTrackingRead>(`/notas/tracking/${tracking}`)
       .then((res) => {
         setNote(res.data)
         setError('')
       })
       .catch(() => setError('No se encontro una nota con ese numero de tracking.'))
-      .finally(() => setLoading(false))
-  }, [tracking])
+      .finally(markLoaded)
+  }, [tracking, markLoaded])
 
   if (loading) return <LoadingSpinner />
   if (error || !note) {

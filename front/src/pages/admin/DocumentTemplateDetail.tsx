@@ -6,6 +6,7 @@ import type { DocumentTemplate, TemplateRenderResponse } from '@/types'
 import { DOCUMENT_TEMPLATE_TYPE_OPTIONS } from '@/lib/options'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import RelatedEntitySelect from '@/components/shared/RelatedEntitySelect'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 function typeLabel(type: string): string {
   const opt = DOCUMENT_TEMPLATE_TYPE_OPTIONS.find(o => o.value === type)
@@ -17,7 +18,7 @@ type SourceType = 'note' | 'motion'
 export default function DocumentTemplateDetail() {
   const { id } = useParams<{ id: string }>()
   const [template, setTemplate] = useState<DocumentTemplate | null>(null)
-  const [loading, setLoading] = useState(true)
+  const { loading, markLoaded } = useRequestLoading(id ?? null)
   const [showRender, setShowRender] = useState(false)
   const [sourceType, setSourceType] = useState<SourceType>('note')
   const [selectedNoteId, setSelectedNoteId] = useState<string | null>(null)
@@ -27,12 +28,11 @@ export default function DocumentTemplateDetail() {
 
   useEffect(() => {
     if (!id) return
-    setLoading(true)
     api.get<DocumentTemplate>(`/templates/${id}`)
       .then((res) => setTemplate(res.data))
       .catch(() => { toast.error('Plantilla no encontrada'); setTemplate(null) })
-      .finally(() => setLoading(false))
-  }, [id])
+      .finally(markLoaded)
+  }, [id, markLoaded])
 
   async function handleRender() {
     if (!template) return

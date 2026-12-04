@@ -6,6 +6,7 @@ import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import EmptyState from '@/components/shared/EmptyState'
 import ResolvedName from '@/components/shared/ResolvedName'
 import { MOTION_CLASSIFICATION_OPTIONS, RESULT_OPTIONS, enumLabel } from '@/lib/options'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 const CLASSIFICATION_FILTER_OPTIONS = [
   { value: '', label: 'Todos los tipos' },
@@ -14,12 +15,11 @@ const CLASSIFICATION_FILTER_OPTIONS = [
 
 export default function MotionList() {
   const [motions, setMotions] = useState<Motion[]>([])
-  const [loading, setLoading] = useState(true)
   const [classification, setClassification] = useState('')
   const [result, setResult] = useState('')
+  const { loading, markLoaded } = useRequestLoading(JSON.stringify([classification, result]))
 
   useEffect(() => {
-    setLoading(true)
     const params: Record<string, string | number> = { limit: 100 }
     if (classification) params.classification = classification
     if (result) params.result = result
@@ -31,8 +31,8 @@ export default function MotionList() {
         else if (res.data.items) setMotions(res.data.items)
       })
       .catch(() => setMotions([]))
-      .finally(() => setLoading(false))
-  }, [classification, result])
+      .finally(markLoaded)
+  }, [classification, result, markLoaded])
 
   return (
     <div className="space-y-6">

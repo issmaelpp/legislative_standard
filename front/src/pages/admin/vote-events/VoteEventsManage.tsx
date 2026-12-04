@@ -11,6 +11,7 @@ import EmptyState from '@/components/shared/EmptyState'
 import Field from '@/components/shared/Field'
 import RelatedEntitySelect from '@/components/shared/RelatedEntitySelect'
 import ResolvedName from '@/components/shared/ResolvedName'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 const DEFAULTS: VoteEventFormValues = {
   identifier: '', motion_id: '', organization_id: '', classification: '',
@@ -19,11 +20,11 @@ const DEFAULTS: VoteEventFormValues = {
 
 export default function VoteEventsManage() {
   const [events, setEvents] = useState<VoteEvent[]>([])
-  const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<VoteEvent | null>(null)
   const [filterMotion, setFilterMotion] = useState('')
   const [filterOrg, setFilterOrg] = useState('')
+  const { loading, markLoaded } = useRequestLoading(JSON.stringify([filterMotion, filterOrg]))
 
   const { control, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(voteEventSchema),
@@ -31,7 +32,6 @@ export default function VoteEventsManage() {
   })
 
   const load = useCallback(async () => {
-    setLoading(true)
     try {
       const params: Record<string, string | number> = { limit: 100 }
       if (filterMotion) params.motion_id = filterMotion
@@ -39,9 +39,10 @@ export default function VoteEventsManage() {
       const res = await api.get<{ items?: VoteEvent[] }>('/vote-events/', { params })
       setEvents(res.data.items || (Array.isArray(res.data) ? res.data : []))
     } catch { setEvents([]) }
-    finally { setLoading(false) }
-  }, [filterMotion, filterOrg])
+    finally { markLoaded() }
+  }, [filterMotion, filterOrg, markLoaded])
 
+  // eslint-disable-next-line react/set-state-in-effect -- state updates happen after the request settles.
   useEffect(() => { load() }, [load])
 
   function openCreate() { reset(DEFAULTS); setEditing(null); setShowForm(true) }
@@ -56,7 +57,7 @@ export default function VoteEventsManage() {
   }
 
   async function onSubmit(values: VoteEventFormValues) {
-    const payload = Object.fromEntries(Object.entries(values).filter(([_, v]) => v !== '' && v !== undefined && v !== null))
+    const payload = Object.fromEntries(Object.entries(values).filter(([, v]) => v !== '' && v !== undefined && v !== null))
     try {
       if (editing) await api.put(`/vote-events/${editing.id}`, payload)
       else await api.post('/vote-events/', payload)

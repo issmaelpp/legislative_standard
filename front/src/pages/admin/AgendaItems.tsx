@@ -12,6 +12,7 @@ import Pagination from '@/components/shared/Pagination'
 import Field from '@/components/shared/Field'
 import RelatedEntitySelect from '@/components/shared/RelatedEntitySelect'
 import ResolvedName from '@/components/shared/ResolvedName'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 const DEFAULTS: AgendaItemFormValues = {
   event_id: '',
@@ -24,13 +25,13 @@ const DEFAULTS: AgendaItemFormValues = {
 
 export default function AgendaItems() {
   const [items, setItems] = useState<AgendaItem[]>([])
-  const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<AgendaItem | null>(null)
   const [eventFilter, setEventFilter] = useState('')
   const [page, setPage] = useState(1)
   const [limit, setLimit] = useState(25)
   const [hasMore, setHasMore] = useState(true)
+  const { loading, markLoaded } = useRequestLoading(JSON.stringify([eventFilter, page, limit]))
 
   const { control, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(agendaItemSchema),
@@ -38,7 +39,6 @@ export default function AgendaItems() {
   })
 
   const load = useCallback(async () => {
-    setLoading(true)
     try {
       const params: Record<string, string | number> = {
         offset: (page - 1) * limit,
@@ -53,10 +53,11 @@ export default function AgendaItems() {
       setItems([])
       setHasMore(false)
     } finally {
-      setLoading(false)
+      markLoaded()
     }
-  }, [eventFilter, page, limit])
+  }, [eventFilter, limit, markLoaded, page])
 
+  // eslint-disable-next-line react/set-state-in-effect -- state updates happen after the request settles.
   useEffect(() => { load() }, [load])
 
   function openCreate() {

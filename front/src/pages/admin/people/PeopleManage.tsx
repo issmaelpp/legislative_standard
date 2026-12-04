@@ -10,6 +10,7 @@ import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import EmptyState from '@/components/shared/EmptyState'
 import Field from '@/components/shared/Field'
 import ImageUpload from '@/components/shared/ImageUpload'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 const DEFAULTS: PersonFormValues = {
   name: '', email: '', given_name: '', family_name: '', gender: '', birth_date: '',
@@ -18,10 +19,10 @@ const DEFAULTS: PersonFormValues = {
 
 export default function PeopleManage() {
   const [people, setPeople] = useState<Person[]>([])
-  const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<Person | null>(null)
   const [searchName, setSearchName] = useState('')
+  const { loading, markLoaded } = useRequestLoading(searchName)
 
   const { control, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(personSchema),
@@ -29,16 +30,16 @@ export default function PeopleManage() {
   })
 
   const load = useCallback(async () => {
-    setLoading(true)
     try {
       const params: Record<string, string | number> = { limit: 100 }
       if (searchName) params.name = searchName
       const res = await api.get<{ items?: Person[] }>('/people/', { params })
       setPeople(res.data.items || (Array.isArray(res.data) ? res.data : []))
     } catch { setPeople([]) }
-    finally { setLoading(false) }
-  }, [searchName])
+    finally { markLoaded() }
+  }, [markLoaded, searchName])
 
+  // eslint-disable-next-line react/set-state-in-effect -- state updates happen after the request settles.
   useEffect(() => { load() }, [load])
 
   function openCreate() {
@@ -65,7 +66,7 @@ export default function PeopleManage() {
   }
 
   async function onSubmit(values: PersonFormValues) {
-    const payload = Object.fromEntries(Object.entries(values).filter(([_, v]) => v !== '' && v !== undefined && v !== null))
+    const payload = Object.fromEntries(Object.entries(values).filter(([, v]) => v !== '' && v !== undefined && v !== null))
     try {
       if (editing) {
         await api.put(`/people/${editing.id}`, payload)

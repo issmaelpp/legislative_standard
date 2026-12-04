@@ -5,6 +5,7 @@ import type { Organization } from '@/types'
 import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import EmptyState from '@/components/shared/EmptyState'
 import { ORG_CLASSIFICATION_OPTIONS, enumLabel } from '@/lib/options'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 const CLASSIFICATION_OPTIONS = [
   { value: '', label: 'Todas' },
@@ -13,11 +14,10 @@ const CLASSIFICATION_OPTIONS = [
 
 export default function OrganizationList() {
   const [orgs, setOrgs] = useState<Organization[]>([])
-  const [loading, setLoading] = useState(true)
   const [classification, setClassification] = useState('')
+  const { loading, markLoaded } = useRequestLoading(classification)
 
   useEffect(() => {
-    setLoading(true)
     const params: Record<string, string | number> = { limit: 100 }
     if (classification) params.classification = classification
 
@@ -28,8 +28,8 @@ export default function OrganizationList() {
         else if (res.data.items) setOrgs(res.data.items)
       })
       .catch(() => setOrgs([]))
-      .finally(() => setLoading(false))
-  }, [classification])
+      .finally(markLoaded)
+  }, [classification, markLoaded])
 
   return (
     <div className="space-y-6">

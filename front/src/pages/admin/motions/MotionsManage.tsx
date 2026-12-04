@@ -11,17 +11,18 @@ import EmptyState from '@/components/shared/EmptyState'
 import Field from '@/components/shared/Field'
 import RelatedEntitySelect from '@/components/shared/RelatedEntitySelect'
 import ResolvedName from '@/components/shared/ResolvedName'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 const DEFAULTS: MotionFormValues = { organization_id: '', text: '', identifier: '', creator_id: '', classification: '', date: '', requirement: '', result: '' }
 
 export default function MotionsManage() {
   const [motions, setMotions] = useState<Motion[]>([])
-  const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<Motion | null>(null)
   const [filterOrg, setFilterOrg] = useState('')
   const [filterClassification, setFilterClassification] = useState('')
   const [filterResult, setFilterResult] = useState('')
+  const { loading, markLoaded } = useRequestLoading(JSON.stringify([filterOrg, filterClassification, filterResult]))
   const [selectedMotion, setSelectedMotion] = useState<Motion | null>(null)
   const [activeTab, setActiveTab] = useState(0)
   const [stages, setStages] = useState<any[]>([])
@@ -41,7 +42,6 @@ export default function MotionsManage() {
   })
 
   const load = useCallback(async () => {
-    setLoading(true)
     try {
       const params: Record<string, string | number> = { limit: 100 }
       if (filterOrg) params.organization_id = filterOrg
@@ -50,9 +50,10 @@ export default function MotionsManage() {
       const res = await api.get<{ items?: Motion[] }>('/motions/', { params })
       setMotions(res.data.items || (Array.isArray(res.data) ? res.data : []))
     } catch { setMotions([]) }
-    finally { setLoading(false) }
-  }, [filterOrg, filterClassification, filterResult])
+    finally { markLoaded() }
+  }, [filterOrg, filterClassification, filterResult, markLoaded])
 
+  // eslint-disable-next-line react/set-state-in-effect -- state updates happen after the request settles.
   useEffect(() => { load() }, [load])
 
   useEffect(() => {

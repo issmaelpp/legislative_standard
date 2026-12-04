@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 import api from '@/lib/api'
 import { formatDate } from '@/lib/utils'
 import ResolvedName from '@/components/shared/ResolvedName'
@@ -95,11 +96,10 @@ export default function SessionDetail() {
   const [votes, setVotes] = useState<VoteEvent[]>([])
   const [minutesList, setMinutesList] = useState<Minutes[]>([])
   const [speeches, setSpeeches] = useState<Speech[]>([])
-  const [loadingRelated, setLoadingRelated] = useState(false)
+  const { loading: loadingRelated, markLoaded } = useRequestLoading(event?.id ?? null)
 
   useEffect(() => {
     if (!event?.id) return
-    setLoadingRelated(true)
     Promise.allSettled([
       api.get('/agenda-items/', { params: { event_id: event.id } }),
       api.get('/attendance/', { params: { event_id: event.id } }),
@@ -118,8 +118,8 @@ export default function SessionDetail() {
         setSpeeches(speechRes.status === 'fulfilled' ? extractItems<Speech>(speechRes.value) : [])
       })
       .catch(() => {})
-      .finally(() => setLoadingRelated(false))
-  }, [event?.id])
+      .finally(markLoaded)
+  }, [event?.id, markLoaded])
 
   if (loading) return <LoadingSpinner />
 

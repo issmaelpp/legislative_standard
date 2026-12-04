@@ -7,6 +7,7 @@ import ResolvedName from '@/components/shared/ResolvedName'
 import PersonPhoto from '@/components/shared/PersonPhoto'
 import { councilTerm } from '@/lib/councilTerms'
 import type { Person, Membership, Organization, Post } from '@/types'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 interface CouncilMember {
   person: Person
@@ -29,11 +30,9 @@ function getBorderClass(postLabel: string): string {
 
 export default function CouncilMemberList() {
   const [members, setMembers] = useState<CouncilMember[]>([])
-  const [loading, setLoading] = useState(true)
+  const { loading, markLoaded } = useRequestLoading('council-members')
 
   useEffect(() => {
-    setLoading(true)
-
     Promise.all([
       api.get<{ items?: Person[] } | Person[]>('/people/', { params: { limit: 100 } }),
       api.get<{ items?: Membership[] } | Membership[]>('/memberships/', { params: { limit: 100 } }),
@@ -91,8 +90,8 @@ export default function CouncilMemberList() {
         setMembers(result)
       })
       .catch(() => setMembers([]))
-      .finally(() => setLoading(false))
-  }, [])
+      .finally(markLoaded)
+  }, [markLoaded])
 
   if (loading) return <LoadingSpinner />
 

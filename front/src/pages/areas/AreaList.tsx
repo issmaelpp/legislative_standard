@@ -6,14 +6,14 @@ import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import EmptyState from '@/components/shared/EmptyState'
 import ResolvedName from '@/components/shared/ResolvedName'
 import { AREA_CLASSIFICATION_OPTIONS, enumLabel } from '@/lib/options'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 export default function AreaList() {
   const [areas, setAreas] = useState<Area[]>([])
-  const [loading, setLoading] = useState(true)
   const [classification, setClassification] = useState('')
+  const { loading, markLoaded } = useRequestLoading(classification)
 
   useEffect(() => {
-    setLoading(true)
     const params: Record<string, string | number> = { limit: 100 }
     if (classification) params.classification = classification
 
@@ -24,8 +24,8 @@ export default function AreaList() {
         else if (res.data.items) setAreas(res.data.items)
       })
       .catch(() => setAreas([]))
-      .finally(() => setLoading(false))
-  }, [classification])
+      .finally(markLoaded)
+  }, [classification, markLoaded])
 
   return (
     <div className="space-y-6">

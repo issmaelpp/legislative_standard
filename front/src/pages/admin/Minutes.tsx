@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -12,6 +12,7 @@ import Pagination from '@/components/shared/Pagination'
 import Field from '@/components/shared/Field'
 import RelatedEntitySelect from '@/components/shared/RelatedEntitySelect'
 import ResolvedName from '@/components/shared/ResolvedName'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 const STATUS_COLORS: Record<string, string> = {
   pending: 'bg-yellow-100 text-yellow-800',
@@ -65,7 +66,6 @@ const DEFAULTS: MinutesFormValues = {
 
 export default function MinutesManage() {
   const [items, setItems] = useState<Minutes[]>([])
-  const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<Minutes | null>(null)
   const [eventFilter, setEventFilter] = useState('')
@@ -75,14 +75,14 @@ export default function MinutesManage() {
   const [hasMore, setHasMore] = useState(true)
   const [showingVersions, setShowingVersions] = useState<string | null>(null)
   const [versions, setVersions] = useState<MinutesVersion[]>([])
+  const { loading, markLoaded } = useRequestLoading(JSON.stringify([eventFilter, statusFilter, page, limit]))
 
   const { control, handleSubmit, reset, setValue, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(minutesSchema),
     defaultValues: DEFAULTS,
   })
 
-  async function load() {
-    setLoading(true)
+  const load = useCallback(async () => {
     try {
       const params: Record<string, string | number> = {
         offset: (page - 1) * limit,
@@ -99,11 +99,12 @@ export default function MinutesManage() {
       setItems([])
       setHasMore(false)
     } finally {
-      setLoading(false)
+      markLoaded()
     }
-  }
+  }, [eventFilter, limit, markLoaded, page, statusFilter])
 
-  useEffect(() => { load() }, [eventFilter, statusFilter, page, limit])
+  // eslint-disable-next-line react/set-state-in-effect -- state updates happen after the request settles.
+  useEffect(() => { load() }, [load])
 
   function openCreate() {
     setEditing(null)

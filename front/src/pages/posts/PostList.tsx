@@ -6,14 +6,14 @@ import LoadingSpinner from '@/components/shared/LoadingSpinner'
 import EmptyState from '@/components/shared/EmptyState'
 import ResolvedName from '@/components/shared/ResolvedName'
 import { ROLE_OPTIONS, enumLabel } from '@/lib/options'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 export default function PostList() {
   const [posts, setPosts] = useState<Post[]>([])
-  const [loading, setLoading] = useState(true)
   const [organizationId, setOrganizationId] = useState('')
+  const { loading, markLoaded } = useRequestLoading(organizationId)
 
   useEffect(() => {
-    setLoading(true)
     const params: Record<string, string | number> = { limit: 100 }
     if (organizationId) params.organization_id = organizationId
 
@@ -24,8 +24,8 @@ export default function PostList() {
         else if (res.data.items) setPosts(res.data.items)
       })
       .catch(() => setPosts([]))
-      .finally(() => setLoading(false))
-  }, [organizationId])
+      .finally(markLoaded)
+  }, [organizationId, markLoaded])
 
   return (
     <div className="space-y-6">

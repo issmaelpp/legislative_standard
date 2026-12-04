@@ -11,6 +11,7 @@ import {
   enumLabel,
 } from '@/lib/options'
 import type { Motion } from '@/types'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 const CLASSIFICATION_OPTIONS = [
   { value: '', label: 'Todos los tipos' },
@@ -24,12 +25,12 @@ const RESULT_FILTER_OPTIONS = [
 
 export default function OrdinanceSearch() {
   const [motions, setMotions] = useState<Motion[]>([])
-  const [loading, setLoading] = useState(true)
   const [searchText, setSearchText] = useState('')
   const [debouncedSearch, setDebouncedSearch] = useState('')
   const [classification, setClassification] = useState('')
   const [result, setResult] = useState('')
   const [selectedYear, setSelectedYear] = useState<string>('')
+  const { loading, markLoaded } = useRequestLoading(JSON.stringify([debouncedSearch, classification, result]))
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -39,7 +40,6 @@ export default function OrdinanceSearch() {
   }, [searchText])
 
   useEffect(() => {
-    setLoading(true)
     const params: Record<string, string | number> = { limit: 100 }
     if (debouncedSearch) params.q = debouncedSearch
     if (classification) params.classification = classification
@@ -52,8 +52,8 @@ export default function OrdinanceSearch() {
         else if (res.data.items) setMotions(res.data.items)
       })
       .catch(() => setMotions([]))
-      .finally(() => setLoading(false))
-  }, [debouncedSearch, classification, result])
+      .finally(markLoaded)
+  }, [debouncedSearch, classification, result, markLoaded])
 
   const availableYears = useMemo(() => {
     const years = new Set<string>()

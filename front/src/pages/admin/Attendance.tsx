@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import api from '@/lib/api'
 import type { AttendanceRecord } from '@/types/models'
@@ -9,6 +9,7 @@ import Pagination from '@/components/shared/Pagination'
 import Field from '@/components/shared/Field'
 import RelatedEntitySelect from '@/components/shared/RelatedEntitySelect'
 import ResolvedName from '@/components/shared/ResolvedName'
+import { useRequestLoading } from '@/hooks/useRequestLoading'
 
 const STATUS_FILTER_OPTIONS = [
   { value: '', label: 'Todos los estados' },
@@ -43,7 +44,6 @@ const EMPTY_FORM = {
 
 export default function Attendance() {
   const [records, setRecords] = useState<AttendanceRecord[]>([])
-  const [loading, setLoading] = useState(true)
   const [showForm, setShowForm] = useState(false)
   const [editing, setEditing] = useState<AttendanceRecord | null>(null)
   const [form, setForm] = useState(EMPTY_FORM)
@@ -55,9 +55,9 @@ export default function Attendance() {
   const [hasMore, setHasMore] = useState(true)
   const [notableAbsences, setNotableAbsences] = useState<PersonAbsence[]>([])
   const [showNotableAbsences, setShowNotableAbsences] = useState(false)
+  const { loading, markLoaded } = useRequestLoading(JSON.stringify([filterEventId, filterStatus, page, limit]))
 
-  async function load() {
-    setLoading(true)
+  const load = useCallback(async () => {
     try {
       const params: Record<string, string | number> = {
         offset: (page - 1) * limit,
@@ -73,11 +73,12 @@ export default function Attendance() {
       setRecords([])
       setHasMore(false)
     } finally {
-      setLoading(false)
+      markLoaded()
     }
-  }
+  }, [filterEventId, filterStatus, limit, markLoaded, page])
 
-  useEffect(() => { load() }, [filterEventId, filterStatus, page, limit])
+  // eslint-disable-next-line react/set-state-in-effect -- state updates happen after the request settles.
+  useEffect(() => { load() }, [load])
 
   function openCreate() {
     setEditing(null)
