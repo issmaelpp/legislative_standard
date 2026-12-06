@@ -255,25 +255,3 @@ def require_permission(permission: Permission):
             )
         return current_user
     return permission_checker
-
-
-def get_current_user_from_cookie(
-    request: Request,
-    session: Session = Depends(get_session)
-) -> User | None:
-    """Extract user from JWT stored in access_token cookie.
-
-    Used by web template routes. Returns None if not authenticated.
-    """
-    token = request.cookies.get("access_token")
-    if not token:
-        return None
-
-    auth_service = AuthService(session)
-    try:
-        user = auth_service.get_current_user(token)
-        if not user.is_active:
-            return None
-        return user
-    except HTTPException:
-        return None

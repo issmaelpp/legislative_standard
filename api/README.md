@@ -264,13 +264,12 @@ api/
 │   ├── routes/                # 24 routers (people, organizations, areas, posts, memberships, motions,
 │   │                          #   events, vote-events, speeches, legislative-stages, committee-reports,
 │   │                          #   agenda-items, attendance, minutes, citizen-notes, document-templates,
-│   │                          #   auth, users, oauth, upload, web, export, feeds, communications)
+│   │                          #   auth, users, oauth, upload, export, feeds, communications)
 │   ├── services/              # Logica de negocio (scrutiny, legislative_rules, attendance_analysis,
 │   │                          #   templates, documents, integrity)
 │   ├── database/
 │   │   ├── seed.py            # Datos de prueba con Faker
 │   │   └── seed_admin.py      # Bootstrap admin
-│   ├── templates/             # Jinja2 (legacy, Fase 4)
 │   └── static/                # Archivos estaticos
 ├── alembic/                   # Migraciones para produccion
 ├── tests/                     # 50 tests pytest (SQLite en memoria)
@@ -284,7 +283,7 @@ api/
 - [x] **Fase 1**: API nucleo (Person, Organization, Membership, Post, Area)
 - [x] **Fase 2**: Modulo de votaciones (Motion, VoteEvent, Vote, Speech, Event, Count)
 - [x] **Fase 3**: Autenticacion JWT + OAuth (Google, Facebook, Instagram) + Roles
-- [x] **Fase 4**: Frontend Jinja2 (legacy)
+- [x] **Fase 4**: Frontend Jinja2 (legacy, retirado)
 - [x] **Fase 5**: Frontend React + TypeScript SPA
 - [x] **Fase 6**: Fix Auth Flow (cookies HttpOnly, unified auth)
 - [x] **Fase 7**: OWASP Security Hardening (headers, CSRF, rate limiting, SECRET_KEY)

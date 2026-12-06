@@ -1,14 +1,13 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, Depends
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 
 from app.config import settings
-from app.data_paths import STATIC_DIR
+from app.data_paths import PUBLIC_DIR, STATIC_DIR
 from app.core.limiter import limiter, public_read_limit
 from app.db import init_db
 from app.routes.people import router as people_router
@@ -29,7 +28,6 @@ from app.routes.agenda_items import router as agenda_items_router
 from app.routes.attendance import router as attendance_router
 from app.routes.minutes import router as minutes_router
 from app.routes.upload import router as upload_router
-from app.routes.web import router as web_router
 from app.routes.citizen_notes import router as citizen_notes_router
 from app.routes.document_templates import router as document_templates_router
 from app.routes.export import router as export_router
@@ -37,12 +35,9 @@ from app.routes.feeds import router as feeds_router
 from app.routes.communications import router as communications_router
 from app.routes.dashboard import router as dashboard_router
 
-templates = Jinja2Templates(directory="app/templates")
-
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.templates = templates
     init_db()
     yield
 
@@ -57,6 +52,12 @@ app = FastAPI(
 # --------------- Rate Limiting ---------------
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return FileResponse(PUBLIC_DIR / "favicon.svg", media_type="image/svg+xml")
+
 
 # --------------- Security Headers Middleware ---------------
 @app.middleware("http")
@@ -163,7 +164,6 @@ app.add_middleware(
 
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
-app.include_router(web_router)
 app.include_router(auth_router, prefix=settings.API_V1_STR)
 app.include_router(users_router, prefix=settings.API_V1_STR)
 app.include_router(oauth_router, prefix=settings.API_V1_STR)
